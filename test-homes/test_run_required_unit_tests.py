@@ -4,7 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+
 from run_required_unit_tests import (
+    collect_test_ids,
     run_required_unit_tests,
 )
 
@@ -339,6 +341,137 @@ class TestRequiredUnitTestRunner(unittest.TestCase):
         self.assertEqual(
             result.returncode,
             2,
+        )
+
+    # Duplicate identifier safeguards: 7 tests
+
+    def test_collect_identifiers_from_single_suite(self):
+        suite = unittest.TestSuite([
+            unittest.FunctionTestCase(
+                self.passing_suite
+            )
+        ])
+
+        self.assertEqual(
+            collect_test_ids(suite),
+            [self.passing_suite.__name__],
+        )
+
+    def test_collect_identifiers_from_nested_suites(self):
+        first = unittest.FunctionTestCase(
+            self.passing_suite
+        )
+
+        second = unittest.FunctionTestCase(
+            self.test_invalid_filename
+        )
+
+        suite = unittest.TestSuite([
+            unittest.TestSuite([first]),
+            unittest.TestSuite([
+                unittest.TestSuite([second])
+            ]),
+        ])
+
+        self.assertEqual(
+            collect_test_ids(suite),
+            [first.id(), second.id()],
+        )
+
+    def test_collect_identifiers_from_empty_suite(self):
+        suite = unittest.TestSuite()
+
+        self.assertEqual(
+            collect_test_ids(suite),
+            [],
+        )
+
+    def test_duplicate_identifiers_rejected(self):
+        self.write_suite(
+            self.passing_suite()
+            + "\n"
+            + "def load_tests(loader, tests, pattern):\n"
+            + "    return unittest.TestSuite([\n"
+            + "        FictionalTests('test_first'),\n"
+            + "        FictionalTests('test_first'),\n"
+            + "        FictionalTests('test_second'),\n"
+            + "    ])\n"
+        )
+
+        result = self.execute_runner(3)
+
+        self.assert_rejected(
+            result,
+            "Duplicate unit test identifiers detected",
+        )
+
+        self.assertIn(
+            "Duplicate test:",
+            result.stdout,
+        )
+
+    def test_nested_duplicate_identifiers_rejected(self):
+        self.write_suite(
+            self.passing_suite()
+            + "\n"
+            + "def load_tests(loader, tests, pattern):\n"
+            + "    return unittest.TestSuite([\n"
+            + "        unittest.TestSuite([\n"
+            + "            FictionalTests('test_first'),\n"
+            + "        ]),\n"
+            + "        unittest.TestSuite([\n"
+            + "            FictionalTests('test_first'),\n"
+            + "        ]),\n"
+            + "    ])\n"
+        )
+
+        result = self.execute_runner(2)
+
+        self.assert_rejected(
+            result,
+            "Duplicate unit test identifiers detected",
+        )
+
+    def test_duplicate_cannot_replace_missing_test(self):
+        self.write_suite(
+            self.passing_suite()
+            + "\n"
+            + "def load_tests(loader, tests, pattern):\n"
+            + "    return unittest.TestSuite([\n"
+            + "        FictionalTests('test_second'),\n"
+            + "        FictionalTests('test_second'),\n"
+            + "    ])\n"
+        )
+
+        result = self.execute_runner(2)
+
+        self.assert_rejected(
+            result,
+            "Duplicate unit test identifiers detected",
+        )
+
+        self.assertNotIn(
+            "REQUIRED UNIT TEST VALIDATION PASSED",
+            result.stdout,
+        )
+
+    def test_identifier_collection_failure_rejected(self):
+        self.write_suite(
+            "import unittest\n"
+            "\n"
+            "class FictionalTests(unittest.TestCase):\n"
+            "    def id(self):\n"
+            "        raise RuntimeError('Identifier error')\n"
+            "\n"
+            "    def test_first(self):\n"
+            "        self.assertTrue(True)\n"
+        )
+
+        result = self.execute_runner(1)
+
+        self.assert_rejected(
+            result,
+            "Unit test identifier collection failed",
         )
 
 
