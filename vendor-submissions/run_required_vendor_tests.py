@@ -22,10 +22,11 @@ REQUIRED_TEST_SUITES = {
     "test_governance_fixture.py": 26,
     "test_production_governance.py": 35,
     "test_validate_submission.py": 40,
+    "test_run_required_vendor_tests.py": 25,
 }
 
-REQUIRED_SUITE_COUNT = 3
-REQUIRED_TOTAL_TESTS = 101
+REQUIRED_SUITE_COUNT = 4
+REQUIRED_TOTAL_TESTS = 126
 
 
 def validate_test_inventory(
