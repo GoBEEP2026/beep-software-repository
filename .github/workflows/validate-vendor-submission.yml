@@ -37,13 +37,10 @@ jobs:
       - name: Validate sample vendor submission
         run: |
           python vendor-submissions/validate_submission.py vendor-submissions
-
-      - name: Test valid and invalid submissions
+      
+      - name: Enforce all required vendor unit test counts
         run: |
-          python -m unittest discover \
-            -s vendor-submissions \
-            -p "test_*.py" \
-            -v
+          python vendor-submissions/run_required_vendor_tests.py
 
       - name: Demonstrate production governance acceptance and rejection
         run: |
