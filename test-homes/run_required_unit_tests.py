@@ -10,6 +10,26 @@ TEST_FILENAME_PATTERN = re.compile(
 )
 
 
+def collect_test_ids(suite):
+    """
+    Collect test identifiers from nested unit test suites.
+    """
+
+    test_ids = []
+
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            test_ids.extend(
+                collect_test_ids(item)
+            )
+        else:
+            test_ids.append(
+                item.id()
+            )
+
+    return test_ids
+
+
 def run_required_unit_tests(
     test_filename,
     expected_count,
@@ -104,6 +124,40 @@ def run_required_unit_tests(
             print(error)
 
         return 1
+
+    
+    try:
+        test_ids = collect_test_ids(suite)
+
+    except Exception as exc:
+        print(
+            f"ERROR: Unit test identifier "
+            f"collection failed: {exc}"
+        )
+        return 1
+
+    seen_test_ids = set()
+    duplicate_test_ids = set()
+
+    for test_id in test_ids:
+        if test_id in seen_test_ids:
+            duplicate_test_ids.add(test_id)
+
+        seen_test_ids.add(test_id)
+
+    if duplicate_test_ids:
+        print(
+            "ERROR: Duplicate unit test "
+            "identifiers detected"
+        )
+
+        for test_id in sorted(duplicate_test_ids):
+            print(
+                f"Duplicate test: {test_id}"
+            )
+
+        return 1
+
 
     discovered_count = suite.countTestCases()
 
