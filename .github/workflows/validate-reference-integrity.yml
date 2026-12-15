@@ -175,7 +175,7 @@ jobs:
         run: |
           set -e
 
-          python test-homes/run_required_unit_tests.py test_run_required_unit_tests.py 20
+          python test-homes/run_required_unit_tests.py test_run_required_unit_tests.py 27
 
           python test-homes/run_required_unit_tests.py test_validate_approval_audit_consistency.py 40
 
@@ -236,5 +236,5 @@ jobs:
           echo "========================================"
           echo "ALL REQUIRED REPOSITORY UNIT TESTS PASSED"
           echo "Verified test suites: 29/29"
-          echo "Verified unit tests: 954/954"
+          echo "Verified unit tests: 961/961"
           echo "========================================"
