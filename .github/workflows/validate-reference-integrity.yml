@@ -17,15 +17,17 @@ permissions:
 jobs:
   validate-reference-integrity:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
@@ -61,10 +63,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          set -e
+          git cat-file -e "${BASE_SHA}^{commit}"
+          echo "Required historical base commit verified locally."
           git show "${BASE_SHA}:test-homes/reference-approval-audit.json" > /tmp/beep-previous-approval-audit.json
           python test-homes/validate_audit_append_only.py /tmp/beep-previous-approval-audit.json
-
+          
       - name: Prepare previous reference home registry
         if: always() && github.event_name == 'pull_request'
         env:
