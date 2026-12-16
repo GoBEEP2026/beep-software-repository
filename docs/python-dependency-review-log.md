@@ -588,66 +588,606 @@ subject to additional verification.
 
 ### 12A.5 Vulnerability Assessment
 
-Detailed vulnerability assessment evidence
-shall be entered following reconciliation of
-the available assessment records.
+#### 12A.5.1 Assessment Identification
 
-Incomplete or unavailable assessment sources
-shall not be represented as returning zero
-known vulnerabilities.
+| Field | Value |
+|---|---|
+| Review Identifier | BEEP-PYDEP-REV-2026-001 |
+| Assessment Date | 2026-12-16 |
+| OSV Recorded Timestamp | 2026-12-16T15:14:02.9098851Z |
+| Assessment Scope | Six locked Python dependencies |
+| Dependency Baseline | BEEP-PYDEP-001 v1.0.0 |
+| Package Ecosystem | PyPI |
+| Primary Evidence | BEEP-PYDEP-EVD-2026-002 |
+| Evidence Basis | DIRECTLY_VERIFIED |
 
-Status: Pending evidence population.
+The recorded OSV assessment results are based
+on the supplied PowerShell execution transcript.
+
+The original queries were executed by the
+repository administrator.
+
+Direct verification refers to examination of
+the supplied transcript and does not represent
+independent repetition of the vulnerability queries.
+
+#### 12A.5.2 Assessment Source Results
+
+| Assessment Source | Assessment Status | Result |
+|---|---|---|
+| Open Source Vulnerabilities | COMPLETED | Six successful queries; zero vulnerabilities returned |
+| GitHub Advisory Database | PARTIALLY_COMPLETED | No applicable findings previously reported; supporting evidence incomplete |
+| National Vulnerability Database | PARTIALLY_COMPLETED | Inconclusive applicability assessment |
+| Python Package Index | PARTIALLY_COMPLETED | Distribution metadata verified; comprehensive security assessment incomplete |
+| Official package security advisories | UNVERIFIED | Completion not established |
+| Official maintainer announcements | UNVERIFIED | Completion not established |
+
+UNVERIFIED identifies the evidence status
+of an assessment whose completion has not
+been established.
+
+Additional assessment is required before
+these sources may be classified as COMPLETED.
+
+The incomplete assessment sources shall not
+be represented as returning zero vulnerabilities.
+
+#### 12A.5.3 OSV Query Method
+
+The assessment used the following endpoint:
+
+https://api.osv.dev/v1/query
+
+Each dependency was queried using its exact
+package name, exact package version, and
+the PyPI ecosystem designation.
+
+The assessment was conducted using HTTP POST
+requests containing the applicable package
+identification and version.
+
+#### 12A.5.4 Package-Specific OSV Results
+
+| Package | Version | Query Result | Vulnerabilities Returned |
+|---|---|---|---:|
+| jsonschema | 4.26.0 | Successful | 0 |
+| attrs | 26.1.0 | Successful | 0 |
+| jsonschema-specifications | 2025.9.1 | Successful | 0 |
+| referencing | 0.37.0 | Successful | 0 |
+| rpds-py | 2026.9.1 | Successful | 0 |
+| typing-extensions | 4.16.0 | Successful | 0 |
+
+#### 12A.5.5 Aggregate OSV Results
+
+| Assessment Category | Result |
+|---|---:|
+| Required package queries | 6 |
+| Successful package queries | 6 |
+| Failed package queries | 0 |
+| Vulnerability records returned | 0 |
+
+OSV assessment result:
+
+COMPLETED
+
+The six exact package versions returned
+zero known vulnerability records from OSV
+at the recorded assessment time.
+
+This result does not establish that the
+dependencies are free from vulnerabilities,
+malicious code, or future security advisories.
+
+#### 12A.5.6 Vulnerability Assessment Limitations
+
+The following limitations remain applicable:
+
+- Raw OSV JSON responses have not been
+  confirmed as durably archived.
+- GitHub Advisory Database supporting
+  evidence remains incomplete.
+- National Vulnerability Database
+  applicability remains inconclusive.
+- Comprehensive official package advisory
+  review has not been established.
+- Comprehensive maintainer announcement
+  review has not been established.
+- Automated vulnerability monitoring
+  has not been implemented.
+- Independent technical review has not
+  been performed.
+
+No repository-wide declaration of zero
+vulnerabilities is established by this review.
 
 ### 12A.6 Package Withdrawal and Maintenance Assessment
 
-Detailed package availability, yanking status,
-and maintenance assessment results shall be
-entered following evidence reconciliation.
+#### 12A.6.1 Assessment Identification
 
-Status: Pending evidence population.
+| Field | Value |
+|---|---|
+| Assessment Date | 2026-12-16 |
+| Recorded Verification Timestamp | 2026-12-16T15:19:04.3588525Z |
+| Metadata Source | Python Package Index |
+| Authorized Distribution Host | files.pythonhosted.org |
+| Primary Evidence | BEEP-PYDEP-EVD-2026-003 |
+| Evidence Basis | DIRECTLY_VERIFIED |
+
+Package availability and yanking status
+were examined through the supplied package
+distribution verification transcript.
+
+#### 12A.6.2 Package Availability Results
+
+| Package | Version | Authorized Distribution Available | Yanked |
+|---|---|---|---|
+| jsonschema | 4.26.0 | Yes | No |
+| attrs | 26.1.0 | Yes | No |
+| jsonschema-specifications | 2025.9.1 | Yes | No |
+| referencing | 0.37.0 | Yes | No |
+| rpds-py | 2026.9.1 | Yes | No |
+| typing-extensions | 4.16.0 | Yes | No |
+
+#### 12A.6.3 Aggregate Distribution Availability Results
+
+| Assessment Category | Result |
+|---|---:|
+| Required distributions | 6 |
+| Available distributions | 6 |
+| Unavailable distributions | 0 |
+| Yanked distributions | 0 |
+
+Distribution availability and withdrawal
+verification result:
+
+COMPLETED
+
+These results apply to the authorized
+distributions at the recorded verification time.
+
+#### 12A.6.4 Package Maintenance Assessment
+
+| Assessment Activity | Evidence Status |
+|---|---|
+| Exact release availability | DIRECTLY_VERIFIED |
+| Distribution yanking status | DIRECTLY_VERIFIED |
+| Comprehensive package maintenance review | UNVERIFIED |
+| Maintainer announcement review | UNVERIFIED |
+| Ownership and provenance change review | UNVERIFIED |
+| Comprehensive security update review | UNVERIFIED |
+
+Overall package maintenance assessment:
+
+PARTIALLY_COMPLETED
+
+Distribution availability does not independently
+establish active maintenance, package security,
+maintainer trustworthiness, or long-term
+distribution availability.
+
+Outstanding maintenance assessments shall
+remain subject to continuing review.
 
 ### 12A.7 Package Distribution Integrity Verification
 
-Detailed package distribution filenames,
-published SHA-256 digests, independently
-calculated SHA-256 digests, distribution sizes,
-and verification results shall be entered
-following evidence reconciliation.
+#### 12A.7.1 Verification Identification
 
-Status: Pending evidence population.
+| Field | Value |
+|---|---|
+| Verification Date | 2026-12-16 |
+| Recorded Verification Timestamp | 2026-12-16T15:19:04.3588525Z |
+| Dependency Baseline | BEEP-PYDEP-001 |
+| Baseline Version | 1.0.0 |
+| Metadata Source | pypi.org |
+| Distribution Source | files.pythonhosted.org |
+| Distribution Type | Binary wheels |
+| Hash Algorithm | SHA-256 |
+| Verification Method | Independent local hash calculation |
+| Primary Evidence | BEEP-PYDEP-EVD-2026-003 |
+| Evidence Basis | DIRECTLY_VERIFIED |
+
+The repository administrator retrieved the
+applicable package release metadata, identified
+the exact authorized wheel distributions,
+downloaded the distributions, and calculated
+their SHA-256 digests.
+
+The recorded results are based on examination
+of the supplied PowerShell transcript.
+
+The distributions were not independently
+downloaded again during this document review.
+
+#### 12A.7.2 Verification Controls
+
+The supplied verification transcript documents
+the following controls:
+
+- Exact package name verification.
+- Exact package version verification.
+- Exact distribution filename verification.
+- Binary wheel distribution verification.
+- Distribution yanking status verification.
+- Published SHA-256 digest retrieval.
+- HTTPS distribution source verification.
+- Authorized distribution host verification.
+- Download redirect rejection.
+- Independent local SHA-256 calculation.
+- Published and calculated digest comparison.
+- Published and downloaded file size comparison.
+
+#### 12A.7.3 Authorized Distribution Inventory
+
+| Package | Authorized Wheel Filename |
+|---|---|
+| jsonschema | jsonschema-4.26.0-py3-none-any.whl |
+| attrs | attrs-26.1.0-py3-none-any.whl |
+| jsonschema-specifications | jsonschema_specifications-2025.9.1-py3-none-any.whl |
+| referencing | referencing-0.37.0-py3-none-any.whl |
+| rpds-py | rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl |
+| typing-extensions | typing_extensions-4.16.0-py3-none-any.whl |
+
+The authorized rpds-py distribution is
+specific to the applicable CPython 3.11
+Linux x86-64 execution environment.
+
+The initial baseline does not authorize
+arbitrary replacement wheel distributions.
+
+#### 12A.7.4 Complete SHA-256 Verification Records
+
+##### jsonschema 4.26.0
+
+Published SHA-256:
+
+d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+
+Independently calculated SHA-256:
+
+d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+
+Result: MATCH
+
+##### attrs 26.1.0
+
+Published SHA-256:
+
+c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+
+Independently calculated SHA-256:
+
+c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+
+Result: MATCH
+
+##### jsonschema-specifications 2025.9.1
+
+Published SHA-256:
+
+98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe
+
+Independently calculated SHA-256:
+
+98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe
+
+Result: MATCH
+
+##### referencing 0.37.0
+
+Published SHA-256:
+
+381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
+
+Independently calculated SHA-256:
+
+381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
+
+Result: MATCH
+
+##### rpds-py 2026.9.1
+
+Published SHA-256:
+
+136a1c3fe4402b7008bc81cb62ee538481795b61a7e83df88dff3b3f02b726ff
+
+Independently calculated SHA-256:
+
+136a1c3fe4402b7008bc81cb62ee538481795b61a7e83df88dff3b3f02b726ff
+
+Result: MATCH
+
+##### typing-extensions 4.16.0
+
+Published SHA-256:
+
+481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+
+Independently calculated SHA-256:
+
+481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+
+Result: MATCH
+
+#### 12A.7.5 Distribution Size Verification
+
+| Package | Published Size (Bytes) | Downloaded Size (Bytes) | Result |
+|---|---:|---:|---|
+| jsonschema | 90630 | 90630 | MATCH |
+| attrs | 67548 | 67548 | MATCH |
+| jsonschema-specifications | 18437 | 18437 | MATCH |
+| referencing | 26766 | 26766 | MATCH |
+| rpds-py | 375426 | 375426 | MATCH |
+| typing-extensions | 45571 | 45571 | MATCH |
+
+#### 12A.7.6 Aggregate Integrity Verification
+
+| Verification Category | Required | Successful |
+|---|---:|---:|
+| Exact distribution identification | 6 | 6 |
+| Published SHA-256 retrieval | 6 | 6 |
+| Independent SHA-256 calculation | 6 | 6 |
+| SHA-256 digest comparison | 6 | 6 |
+| Distribution size comparison | 6 | 6 |
+| Non-yanked distribution verification | 6 | 6 |
+
+Recorded verification failures: 0.
+
+Package distribution integrity verification
+result:
+
+PASSED
+
+All six authorized package distributions
+satisfied the recorded integrity verification
+requirements.
+
+#### 12A.7.7 Authoritative Lock File Reconciliation
+
+Authoritative dependency lock file:
+
+vendor-submissions/requirements.lock.txt
+
+The supplied lock file contents were reviewed
+against the recorded package versions and
+SHA-256 verification results.
+
+All six package versions and corresponding
+authorized SHA-256 digests matched the
+established development baseline.
+
+Evidence reference:
+
+BEEP-PYDEP-EVD-2026-004
+
+Evidence basis:
+
+DIRECTLY_VERIFIED
+
+#### 12A.7.8 Integrity Verification Limitations
+
+Matching SHA-256 digests establish that the
+downloaded distribution bytes match the
+applicable published digest.
+
+Matching digests do not independently establish:
+
+- Absence of vulnerabilities.
+- Absence of malicious code.
+- Trustworthiness of package maintainers.
+- Absence of upstream compromise.
+- Independent publisher authentication.
+- Complete execution environment security.
+
+Durable archival of the original supporting
+metadata and verification transcript remains
+subject to evidence reconciliation.
 
 ### 12A.8 Dependency Installation and Regression Results
 
-The applicable development regression baseline
-consists of:
+#### 12A.8.1 Locked Dependency Installation Controls
 
-| Validation Category | Required Count |
-|---|---:|
-| Reference unit test suites | 29 |
-| Vendor unit test suites | 4 |
-| Reference unit tests | 961 |
-| Vendor unit tests | 126 |
-| Technical review demonstrations | 6 |
-| Audit history demonstrations | 9 |
-| Production governance demonstrations | 9 |
-| Dependency security demonstrations | 6 |
-| Required pull request checks | 2 |
+Applicable workflow:
 
-Aggregate required counts:
+.github/workflows/validate-vendor-submission.yml
 
-- Unit test suites: 33.
-- Unit tests: 1,087.
-- Controlled demonstrations: 30.
-- Combined tests and demonstrations: 1,117.
+Supporting evidence:
 
-These values represent the established required
-development regression baseline.
+BEEP-PYDEP-EVD-2026-005
 
-Actual execution results, applicable workflow
-identifiers, commit identifiers, and evidence
-classifications shall be recorded separately.
+The supplied workflow source was reviewed
+for the following installation controls.
 
-Status: Pending evidence population.
+| Installation Control | Source Review Result |
+|---|---|
+| Fresh Python virtual environment | Present |
+| Explicit virtual environment interpreter | Present |
+| Authoritative lock file installation | Present |
+| Mandatory SHA-256 enforcement | Present |
+| Binary-only installation | Present |
+| Disabled installation cache | Present |
+| Explicit PyPI index | Present |
+| pip isolated mode | Present |
+| pip configuration file restriction | Present |
+| Installed dependency compatibility check | Present |
+| Exact required dependency version verification | Present |
+
+Evidence basis:
+
+DIRECTLY_VERIFIED
+
+Source review establishes that the listed
+controls are present in the supplied workflow.
+
+It does not independently establish that
+all possible alternative distribution
+sources are technically prohibited.
+
+#### 12A.8.2 Installed Dependency Verification
+
+| Package | Required Version | Administrator-Reported Result |
+|---|---|---|
+| jsonschema | 4.26.0 | PASS |
+| attrs | 26.1.0 | PASS |
+| jsonschema-specifications | 2025.9.1 | PASS |
+| referencing | 0.37.0 | PASS |
+| rpds-py | 2026.9.1 | PASS |
+| typing-extensions | 4.16.0 | PASS |
+
+Administrator-reported results:
+
+- Locked dependency installation: PASS.
+- Required dependency versions: 6/6.
+- Dependency compatibility check: PASS.
+- Development sample validation: PASS.
+
+Evidence basis:
+
+ADMINISTRATOR_REPORTED
+
+Complete installed environment inventory
+verification remains outstanding.
+
+#### 12A.8.3 Controlled Dependency Security Demonstrations
+
+Applicable demonstration source:
+
+vendor-submissions/demonstrate_dependency_hash_enforcement.py
+
+Supporting source evidence:
+
+BEEP-PYDEP-EVD-2026-006
+
+| Identifier | Demonstration | Expected Outcome | Administrator-Reported Result |
+|---|---|---|---|
+| PHD-001 | Correct SHA-256 hash | Accepted | PASS |
+| PHD-002 | Incorrect SHA-256 hash | Rejected | PASS |
+| PHD-003 | Missing SHA-256 hash | Rejected | PASS |
+| PHD-004 | Unpinned package version | Rejected | PASS |
+| PHD-005 | Modified package distribution | Rejected | PASS |
+| PHD-006 | Authoritative lock file preservation | Unchanged | PASS |
+
+Required demonstrations: 6.
+
+Administrator-reported successful demonstrations: 6.
+
+The supplied demonstration source was reviewed.
+
+Execution results were confirmed by the
+repository administrator.
+
+The demonstrations use jsonschema as a
+representative dependency and do not
+constitute exhaustive negative testing
+of every authorized package distribution.
+
+#### 12A.8.4 Post-Locking Regression Results
+
+| Validation Category | Required Count | Administrator-Reported Count |
+|---|---:|---:|
+| Reference unit test suites | 29 | 29 |
+| Vendor unit test suites | 4 | 4 |
+| Reference unit tests | 961 | 961 |
+| Vendor unit tests | 126 | 126 |
+| Technical review demonstrations | 6 | 6 |
+| Audit history demonstrations | 9 | 9 |
+| Production governance demonstrations | 9 | 9 |
+| Dependency security demonstrations | 6 | 6 |
+
+Aggregate regression results:
+
+| Validation Category | Required | Administrator-Reported |
+|---|---:|---:|
+| Unit test suites | 33 | 33 |
+| Unit tests | 1087 | 1087 |
+| Controlled demonstrations | 30 | 30 |
+| Combined tests and demonstrations | 1117 | 1117 |
+
+Evidence references:
+
+- BEEP-PYDEP-EVD-2026-007.
+- BEEP-PYDEP-EVD-2026-008.
+
+Evidence basis:
+
+ADMINISTRATOR_REPORTED
+
+Complete post-locking workflow execution
+logs have not been independently reconciled
+with this historical review entry.
+
+#### 12A.8.5 Required Pull Request Status Checks
+
+| Required Status Check | Observed Result |
+|---|---|
+| Validate Reference Home Integrity | Successful |
+| Validate Vendor Submission | Successful |
+
+Required status checks observed: 2/2.
+
+Evidence reference:
+
+BEEP-PYDEP-EVD-2026-009
+
+Evidence basis:
+
+DIRECTLY_VERIFIED
+
+The supplied screenshot displayed both
+required status checks as successful.
+
+The screenshot also displayed no merge
+conflicts and indicated merge eligibility.
+
+The screenshot did not independently
+establish the exact commit identifier
+or workflow execution identifiers.
+
+Merge eligibility does not constitute
+operational authorization.
+
+#### 12A.8.6 Workflow Execution Traceability
+
+| Execution Record | Commit or Run Identifier | Evidence Status |
+|---|---|---|
+| Pre-locking regression | 3ae0fdb | Previously recorded |
+| Post-locking vendor validation commit | Pending | Requires reconciliation |
+| Post-locking vendor workflow run | Pending | Requires reconciliation |
+| Post-locking reference validation commit | Pending | Requires reconciliation |
+| Post-locking reference workflow run | Pending | Requires reconciliation |
+| Post-locking HPXML parser workflow | Pending | Not established |
+| Post-locking reference hash workflow | Pending | Not established |
+
+Pre-locking workflow results shall not
+be represented as post-locking workflow
+execution evidence.
+
+#### 12A.8.7 Regression Assessment Disposition
+
+The available evidence supports the
+administrator-reported successful execution
+of the required unit tests and controlled
+security demonstrations.
+
+Final regression evidence reconciliation
+remains outstanding.
+
+The following items remain required:
+
+- Exact post-locking commit identification.
+- Applicable workflow execution identifiers.
+- Complete workflow evidence preservation.
+- Actual Python patch version identification.
+- Actual pip version identification.
+- Actual runner image identification.
+- Applicable HPXML parser regression.
+- Applicable reference hash regression.
+- Documentation of unresolved findings.
+
+The initial historical review remains
+IN_PROGRESS.
+
+No operational authorization is established
+by the reported regression results.
 
 ### 12A.9 Identified Security Findings
 
