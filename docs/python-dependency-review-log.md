@@ -1337,25 +1337,98 @@ package versions at the recorded assessment time.
 Incomplete vulnerability assessments remain
 subject to additional review.
 
-#### 12A.9.4 Outstanding High-Priority Findings
+#### 12A.9.4 Outstanding High-Priority Governance Findings
 
-The following high-priority governance
-requirements remain outstanding:
+Two high-priority governance findings
+remain outstanding.
 
-- Independent technical reviewer appointment.
-- Formal B.E.E.P. Board authorization.
+| Finding Identifier | Description | Status |
+|---|---|---|
+| BEEP-PYDEP-FIND-2026-011 | Independent technical reviewer appointment and review | OPEN |
+| BEEP-PYDEP-FIND-2026-012 | Formal Board operational authorization | OPEN |
 
-Controlled development may continue subject
-to applicable repository security requirements.
+These findings represent outstanding
+governance and operational readiness
+requirements.
 
-Operational authorization shall not be granted
-while these requirements remain unsatisfied,
-except where an applicable governing policy
-expressly permits a formally authorized exception.
+They do not represent confirmed
+vulnerabilities within the identified
+Python dependency distributions.
 
-Independent technical review and Board
-authorization shall not be inferred from
-successful automated validation.
+Independent technical review shall be
+completed in accordance with the
+applicable dependency security policy
+and review procedure before operational
+authorization may be granted.
+
+Formal operational authorization shall
+require a documented decision by the
+B.E.E.P. Board of Directors.
+
+Successful development validation,
+security testing, dependency integrity
+verification, or administrative closure
+of corrective actions shall not replace
+either mandatory governance requirement.
+
+A security exception may address a
+specific technical requirement only
+where permitted by the governing policy
+and applicable authorization procedure.
+
+Any such exception shall be documented,
+limited in scope, supported by an
+assessment of associated risks, and
+subject to applicable review and
+authorization requirements.
+
+A security exception shall not:
+
+- Substitute for independent technical review.
+- Substitute for formal Board authorization.
+- Establish operational authorization by itself.
+- Authorize its own approval.
+- Remove historical evidence requirements.
+- Conceal unresolved security findings.
+- Automatically establish production eligibility.
+
+An authorized technical exception shall
+not be interpreted as authorization for
+operational use of the dependency baseline.
+
+Operational authorization shall remain
+withheld until mandatory governance
+requirements have been satisfied and
+the Board has issued its documented
+authorization decision.
+
+Repository administrator authority
+shall remain limited to applicable
+development administration activities.
+
+Current independent technical review
+status: Pending.
+
+Current independent technical reviewer
+assignment: Not Assigned.
+
+Current Board authorization status:
+Not Granted.
+
+Current operational authorization status:
+Not Granted.
+
+The applicable corrective actions remain:
+
+- BEEP-PYDEP-ACT-2026-011.
+- BEEP-PYDEP-ACT-2026-012.
+
+Both corrective actions remain OPEN.
+
+The initial dependency security review
+remains IN_PROGRESS.
+
+---
 
 ### 12A.10 Corrective Actions
 
