@@ -1359,30 +1359,172 @@ IN_PROGRESS pending final evidence reconciliation.
 
 ### 12A.11 Supporting Evidence Register
 
-| Evidence Identifier | Description | Verification Status |
+#### 12A.11.1 Evidence Classification Requirements
+
+Evidence verification classifications shall
+conform to Section 9 of this review log.
+
+Evidence classification shall distinguish
+direct examination of supplied records from
+administrator-reported execution results
+and independent technical review.
+
+Direct examination of a supplied transcript,
+source file, or screenshot does not establish
+independent repetition of the underlying
+assessment or execution activity.
+
+#### 12A.11.2 Historical Evidence Register
+
+| Evidence Identifier | Description | Evidence Classification |
 |---|---|---|
-| BEEP-PYDEP-EVD-2026-001 | Initial dependency inventory and dependency relationship assessment | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-002 | OSV vulnerability assessment PowerShell transcript | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-003 | Package distribution integrity verification PowerShell transcript | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-004 | Authoritative dependency lock file | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-005 | Locked dependency installation workflow | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-006 | Controlled dependency hash enforcement demonstration source | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-007 | Post-locking vendor validation results | Administrator reported |
-| BEEP-PYDEP-EVD-2026-008 | Post-locking reference integrity results | Administrator reported |
-| BEEP-PYDEP-EVD-2026-009 | Required pull request status check screenshot | Previously reviewed |
-| BEEP-PYDEP-EVD-2026-010 | Dependency security governance documentation | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-001 | Initial dependency inventory and dependency relationship assessment | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-002 | OSV vulnerability assessment PowerShell transcript | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-003 | Package distribution integrity verification PowerShell transcript | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-004 | Authoritative dependency lock file | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-005 | Locked dependency installation workflow | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-006 | Controlled dependency hash enforcement demonstration source | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-007 | Post-locking vendor validation results | ADMINISTRATOR_REPORTED |
+| BEEP-PYDEP-EVD-2026-008 | Post-locking reference integrity results | ADMINISTRATOR_REPORTED |
+| BEEP-PYDEP-EVD-2026-009 | Required pull request status check screenshot | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-010 | Dependency security governance documentation | DIRECTLY_VERIFIED |
+| BEEP-PYDEP-EVD-2026-011 | Markdown rendering verification of three dependency governance documents | ADMINISTRATOR_REPORTED |
 
-Evidence identifiers establish traceable
-references for this historical review.
+#### 12A.11.3 Evidence Classification Summary
 
-Assignment of an evidence identifier does not
-establish that the original supporting record
-has been preserved in durable organizational
-storage.
+| Evidence Classification | Count |
+|---|---:|
+| DIRECTLY_VERIFIED | 8 |
+| ADMINISTRATOR_REPORTED | 3 |
+| INDEPENDENTLY_REVIEWED | 0 |
+| UNVERIFIED | 0 |
+| NOT_PERFORMED | 0 |
+| NOT_APPLICABLE | 0 |
+| Total registered evidence records | 11 |
 
-Evidence storage locations, exact execution
-identifiers, and verification classifications
-shall be reconciled before review closure.
+These totals apply only to the registered
+supporting evidence records.
+
+They do not establish that all required
+assessment activities have been completed
+or that all outstanding evidence has
+been obtained.
+
+#### 12A.11.4 Evidence Verification Scope
+
+| Evidence ID Suffix | Verification Scope |
+|---|---|
+| 001 | Examination of supplied dependency inventory information |
+| 002 | Examination of supplied OSV execution transcript |
+| 003 | Examination of supplied package integrity verification transcript |
+| 004 | Examination of supplied dependency lock file contents |
+| 005 | Examination of supplied installation workflow source |
+| 006 | Examination of supplied demonstration source |
+| 007 | Administrator confirmation of vendor validation results |
+| 008 | Administrator confirmation of reference integrity results |
+| 009 | Examination of supplied status check screenshot |
+| 010 | Examination of supplied governance document contents |
+| 011 | Administrator confirmation of successful Markdown rendering |
+
+The evidence verification scope shall not
+be expanded beyond the supporting material
+actually examined or reported.
+
+#### 12A.11.5 Governance Document Rendering Evidence
+
+Evidence identifier:
+
+BEEP-PYDEP-EVD-2026-011
+
+The repository administrator confirmed
+successful Markdown rendering of the
+following three governance documents:
+
+| Document Identifier | Document Filename | Reported Result |
+|---|---|---|
+| BEEP-PYDEP-POL-001 | python-dependency-security-policy.md | PASS |
+| BEEP-PYDEP-PROC-001 | python-dependency-review-procedure.md | PASS |
+| BEEP-PYDEP-LOG-001 | python-dependency-review-log.md | PASS |
+
+Documents verified by administrator: 3/3.
+
+Evidence classification:
+
+ADMINISTRATOR_REPORTED
+
+Associated finding:
+
+BEEP-PYDEP-FIND-2026-022
+
+Associated corrective action:
+
+BEEP-PYDEP-ACT-2026-022
+
+The reported results support closure of
+the Markdown rendering finding, subject
+to reconciliation of the applicable
+finding and corrective action records.
+
+No independent technical review is
+established by this confirmation.
+
+#### 12A.11.6 Evidence Preservation Status
+
+| Evidence Preservation Requirement | Status |
+|---|---|
+| Unique evidence identifiers | Established |
+| Evidence descriptions | Established |
+| Standardized evidence classifications | Established |
+| Evidence verification scope | Established |
+| Durable organizational storage | Pending |
+| Original transcript archival | Pending |
+| Complete workflow log archival | Pending |
+| Exact workflow execution identifiers | Pending |
+| Evidence retention authorization | Pending |
+| Independent technical review | Pending |
+
+Assignment of an evidence identifier does
+not establish that the original supporting
+record has been preserved in durable
+organizational storage.
+
+Evidence classification does not establish
+evidence retention compliance.
+
+Durable evidence storage and retention
+remain associated with:
+
+BEEP-PYDEP-FIND-2026-013
+
+Post-locking execution evidence reconciliation
+remains associated with:
+
+BEEP-PYDEP-FIND-2026-021
+
+#### 12A.11.7 Evidence Administration
+
+Supporting evidence shall remain traceable
+to its applicable review, security finding,
+corrective action, and authorization record.
+
+Additional evidence records shall receive
+unique identifiers.
+
+Previously recorded evidence classifications
+shall not be silently overwritten.
+
+Corrections and classification changes
+shall remain traceable through applicable
+repository history and review records.
+
+Evidence containing confidential information,
+credentials, personal information, or
+restricted organizational information shall
+not be published in the public repository.
+
+No registered evidence record currently
+establishes independent technical approval
+or formal operational authorization.
 
 ### 12A.12 Assessment Limitations
 
