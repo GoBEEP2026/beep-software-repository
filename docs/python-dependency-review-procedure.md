@@ -338,10 +338,84 @@ because no exploitation has been observed.
 
 Each source assessment shall be classified as:
 
-- COMPLETED.
-- PARTIALLY_COMPLETED.
-- UNAVAILABLE.
-- NOT_APPLICABLE.
+| Classification | Meaning |
+|---|---|
+| COMPLETED | Applicable assessment completed |
+| PARTIALLY_COMPLETED | Assessment activity established but coverage remains incomplete or materially limited |
+| UNAVAILABLE | Source could not be accessed or evaluated |
+| NOT_PERFORMED | Assessment is known not to have been conducted |
+| EXECUTION_UNVERIFIED | Available evidence does not establish whether the assessment was conducted |
+| NOT_APPLICABLE | Source not applicable to the documented review scope |
+
+Assessment source classifications shall
+conform to the Python Dependency Review Log,
+BEEP-PYDEP-LOG-001.
+
+Assessment source classifications describe
+the completion status of an assessment.
+
+They shall remain distinguishable from
+vulnerability applicability classifications
+and evidence verification classifications.
+
+PARTIALLY_COMPLETED shall be assigned only
+where assessment activity has been established
+but applicable coverage remains incomplete
+or materially limited.
+
+Identification of an assessment source for
+future review shall not establish that an
+assessment has been partially completed.
+
+NOT_PERFORMED shall be assigned only where
+the assessment is known not to have been
+conducted.
+
+EXECUTION_UNVERIFIED shall be assigned where
+available evidence does not sufficiently
+establish whether the applicable assessment
+was conducted.
+
+EXECUTION_UNVERIFIED shall not be interpreted
+as confirmation that an assessment was not
+performed.
+
+For each applicable assessment source,
+the reviewer shall document:
+
+- Assessment source.
+- Assessment scope.
+- Assessment completion classification.
+- Evidence verification classification.
+- Assessment date, when established.
+- Applicable dependency versions.
+- Supporting evidence references.
+- Assessment results, when established.
+- Assessment limitations.
+- Required follow-up activities.
+
+Unavailable, incomplete, unperformed, or
+unverified source assessments shall not be
+represented as returning zero known
+vulnerabilities.
+
+Additional assessment and supporting
+evidence shall be required before an
+incomplete or unverified source assessment
+may be classified as COMPLETED.
+
+Assessment classification changes shall
+remain historically traceable through
+the applicable dependency review records.
+
+Completion of an individual source
+assessment does not establish that all
+required vulnerability assessments have
+been completed.
+
+Completion of vulnerability assessments
+does not establish independent technical
+approval or operational authorization.
 
 Each identified vulnerability shall be classified as:
 
