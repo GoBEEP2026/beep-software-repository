@@ -1191,30 +1191,159 @@ by the reported regression results.
 
 ### 12A.9 Identified Security Findings
 
-Previously identified dependency security,
-policy, procedure, and review log findings
-shall be consolidated into the Security
-Finding Register.
+#### 12A.9.1 Finding Consolidation
 
-Overlapping findings shall be cross-referenced
-to avoid duplicate corrective actions.
+The initial dependency security review identified
+implementation findings during dependency inventory,
+security control development, workflow review,
+policy development, procedure development, and
+historical review log development.
 
-Implementation gaps shall remain distinguishable
-from confirmed package vulnerabilities.
+Previously established finding identifiers include:
 
-Status: Pending finding reconciliation.
+- PDS: Python dependency security findings.
+- PDP: Python dependency policy findings.
+- DPR: Python dependency procedure findings.
+- DRL: Dependency review log findings.
+
+Overlapping findings have been consolidated into
+the authoritative Security Finding Register
+in Section 13.
+
+The original development finding identifiers
+shall remain traceable through cross-references.
+
+#### 12A.9.2 Consolidated Finding Summary
+
+| Finding Status | Count |
+|---|---:|
+| RESOLVED | 6 |
+| OPEN | 15 |
+| UNDER_REVIEW | 1 |
+| Total | 22 |
+
+| Priority | Total | Resolved | Outstanding |
+|---|---:|---:|---:|
+| HIGH | 5 | 3 | 2 |
+| MEDIUM | 15 | 3 | 12 |
+| LOW | 2 | 0 | 2 |
+| Total | 22 | 6 | 16 |
+
+The resolved findings represent implemented
+development controls supported by available
+source review and administrator-reported
+validation evidence.
+
+Resolution does not establish independent
+technical approval or operational authorization.
+
+#### 12A.9.3 Vulnerability Classification
+
+The consolidated findings primarily concern
+security control implementation, governance,
+evidence preservation, and continuing review.
+
+These findings shall not be represented as
+confirmed vulnerabilities in the six locked
+Python packages.
+
+The recorded OSV assessment returned zero
+known vulnerability records for the six exact
+package versions at the recorded assessment time.
+
+Incomplete vulnerability assessments remain
+subject to additional review.
+
+#### 12A.9.4 Outstanding High-Priority Findings
+
+The following high-priority governance
+requirements remain outstanding:
+
+- Independent technical reviewer appointment.
+- Formal B.E.E.P. Board authorization.
+
+Controlled development may continue subject
+to applicable repository security requirements.
+
+Operational authorization shall not be granted
+while these requirements remain unsatisfied,
+except where an applicable governing policy
+expressly permits a formally authorized exception.
+
+Independent technical review and Board
+authorization shall not be inferred from
+successful automated validation.
 
 ### 12A.10 Corrective Actions
 
-Corrective actions shall be recorded in the
-Corrective Action Register.
+#### 12A.10.1 Corrective Action Consolidation
 
-Each action shall identify the applicable
-finding, proposed remediation, responsible
-party, target date, and required completion
-evidence.
+Corrective actions corresponding to the
+consolidated security findings are maintained
+in Section 14.
 
-Status: Pending corrective action reconciliation.
+Each outstanding finding shall have a
+traceable corrective action or assessment
+requirement.
+
+Overlapping historical findings shall not
+result in duplicate corrective action records.
+
+#### 12A.10.2 Assessment Response Targets
+
+The applicable dependency security policy
+establishes the following initial assessment
+response targets.
+
+| Priority | Initial Assessment Target |
+|---|---|
+| CRITICAL | Within 24 hours |
+| HIGH | Within 72 hours |
+| MEDIUM | Within 14 days |
+| LOW | Within 30 days |
+
+These targets apply to initial assessment
+and response planning.
+
+They do not establish universal remediation
+completion deadlines.
+
+Previously identified findings have received
+preliminary development assessment through
+the dependency security implementation process.
+
+Formal assignment, remediation scheduling,
+and independent technical review remain
+subject to applicable governance requirements.
+
+#### 12A.10.3 Corrective Action Summary
+
+| Action Category | Count |
+|---|---:|
+| Resolved control evidence records | 6 |
+| Outstanding corrective actions | 16 |
+| Total | 22 |
+
+Corrective action closure shall require
+supporting evidence appropriate to the
+applicable security control.
+
+Proposed responsible roles and target dates
+do not establish formal personnel assignments
+or Board-approved remediation schedules.
+
+#### 12A.10.4 Operational Authorization Restrictions
+
+Outstanding governance and technical findings
+shall be evaluated before operational authorization.
+
+Successful dependency installation, hash
+enforcement, regression testing, and controlled
+security demonstrations do not independently
+authorize production vendor submissions.
+
+The initial historical review remains
+IN_PROGRESS pending final evidence reconciliation.
 
 ### 12A.11 Supporting Evidence Register
 
@@ -1292,49 +1421,899 @@ by this historical review entry.
 
 ## 13. Security Finding Register
 
-This register shall track identified dependency
-security and implementation findings.
+### 13.1 Register Identification
 
-| Finding Identifier | Discovery Date | Description | Priority | Status |
+| Field | Value |
+|---|---|
+| Associated Review | BEEP-PYDEP-REV-2026-001 |
+| Dependency Baseline | BEEP-PYDEP-001 v1.0.0 |
+| Initial Consolidation Date | 2026-12-16 |
+| Status | DEVELOPMENT |
+| Operational Approval | Not Granted |
+
+Finding identifiers use the following format:
+
+BEEP-PYDEP-FIND-YYYY-NNN
+
+All abbreviated identifiers in the following
+register use the prefix BEEP-PYDEP-FIND-2026-.
+
+For example, finding 001 represents:
+
+BEEP-PYDEP-FIND-2026-001
+
+Historical finding identifiers are retained
+as cross-references.
+
+### 13.2 Consolidated Finding Register
+
+| ID | Finding | Priority | Status | Historical References |
 |---|---|---|---|---|
-| Pending | Pending | Pending | Pending | Pending |
+| 001 | Direct dependency version not locked | HIGH | RESOLVED | PDS-001, VWI-001 |
+| 002 | Transitive dependency versions not locked | HIGH | RESOLVED | PDS-002, VWI-002 |
+| 003 | Package SHA-256 hashes not enforced | HIGH | RESOLVED | PDS-003, VWI-003 |
+| 004 | Source distribution installation permitted | MEDIUM | RESOLVED | PDS-004 |
+| 005 | Compiled wheel platform compatibility | MEDIUM | RESOLVED | PDS-005 |
+| 006 | Preinstalled dependencies bypassing fresh verification | MEDIUM | RESOLVED | PDS-010 |
+| 007 | Automated vulnerability monitoring | MEDIUM | OPEN | PDS-006, PDP-001, DPR-001 |
+| 008 | Python patch, pip and runner reproducibility | MEDIUM | OPEN | PDS-007, PDP-007 |
+| 009 | Authorized distribution source enforcement | MEDIUM | OPEN | PDS-008, PDP-005, DPR-007 |
+| 010 | External JSON Schema reference resolution | MEDIUM | OPEN | PDS-009 |
+| 011 | Independent technical reviewer | HIGH | OPEN | PDP-002, DPR-006 |
+| 012 | Formal Board authorization | HIGH | OPEN | PDP-003 |
+| 013 | Durable evidence storage and retention | MEDIUM | OPEN | PDP-004, DPR-004, DRL-004 |
+| 014 | Complete installed dependency inventory | MEDIUM | OPEN | PDP-006, DPR-008 |
+| 015 | Security incident responsibilities and notification | MEDIUM | OPEN | PDP-008, DPR-009 |
+| 016 | Continuing review scheduling | MEDIUM | OPEN | PDP-009, DPR-005, DRL-005 |
+| 017 | Automated review and finding identifier enforcement | LOW | OPEN | DPR-002, DRL-003 |
+| 018 | Reusable vulnerability assessment tooling | MEDIUM | OPEN | DPR-003 |
+| 019 | Historical review record preservation enforcement | MEDIUM | OPEN | DRL-002 |
+| 020 | Incomplete vulnerability and maintenance assessments | MEDIUM | OPEN | Initial assessment limitations |
+| 021 | Post-locking execution evidence reconciliation | MEDIUM | OPEN | Initial regression limitations |
+| 022 | Markdown document rendering verification | LOW | UNDER_REVIEW | DPR-010, DRL-001 |
 
-Each finding shall include or reference:
+### 13.3 Resolved Development Findings
 
-- Affected dependency or security control.
-- Applicable advisory identifier, if any.
-- Published severity, if applicable.
-- Repository-specific impact.
-- Applicability determination.
-- Supporting evidence.
-- Available remediation.
-- Interim protective measures.
-- Responsible party.
-- Target assessment date.
-- Current status.
-- Resolution evidence, when applicable.
+#### Finding 001 — Direct Dependency Version Locking
 
-Implementation findings shall be distinguished
-from confirmed package vulnerabilities.
+Affected control:
 
-A security control implementation gap shall
-not automatically be classified as a confirmed
-software vulnerability.
+Exact direct dependency version selection.
+
+Implemented remediation:
+
+The jsonschema dependency is locked to
+version 4.26.0.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Resolution basis:
+
+Supplied lock file and workflow source review,
+supported by administrator-reported successful
+installed version verification.
+
+Status: RESOLVED.
+
+#### Finding 002 — Transitive Dependency Version Locking
+
+Affected control:
+
+Exact transitive dependency version selection.
+
+Implemented remediation:
+
+All five identified transitive dependencies
+are included in the authoritative lock file
+with exact versions.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Resolution basis:
+
+Supplied lock file and workflow source review,
+supported by administrator-reported successful
+installed version verification.
+
+Status: RESOLVED.
+
+#### Finding 003 — Package SHA-256 Enforcement
+
+Affected control:
+
+Authorized package distribution integrity.
+
+Implemented remediation:
+
+All six dependency distributions have
+authorized SHA-256 digests.
+
+The installation workflow requires package
+hash verification.
+
+Controlled demonstrations address correct,
+incorrect, missing, and modified package
+hash scenarios.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-003.
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-006.
+- BEEP-PYDEP-EVD-2026-007.
+
+Resolution basis:
+
+Supplied integrity verification transcript,
+lock file, workflow source, demonstration
+source, and administrator-reported results.
+
+Status: RESOLVED.
+
+#### Finding 004 — Source Distribution Installation
+
+Affected control:
+
+Authorized package distribution type.
+
+Implemented remediation:
+
+The installation workflow requires binary
+wheel distributions using the applicable
+binary-only installation restriction.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Resolution basis:
+
+Workflow source review and administrator-
+reported successful locked installation.
+
+Status: RESOLVED.
+
+#### Finding 005 — Compiled Wheel Platform Compatibility
+
+Affected control:
+
+Compatibility of the authorized rpds-py
+compiled binary wheel.
+
+Implemented remediation:
+
+The initial dependency baseline identifies
+the authorized CPython 3.11 Linux x86-64
+rpds-py distribution.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-003.
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-007.
+
+Resolution basis:
+
+Supplied distribution verification transcript
+and administrator-reported successful
+dependency installation and compatibility.
+
+Resolution scope:
+
+The established development platform only.
+
+Additional platforms require separate
+distribution and compatibility assessment.
+
+Status: RESOLVED.
+
+#### Finding 006 — Fresh Dependency Environment
+
+Affected control:
+
+Preinstalled dependency isolation.
+
+Implemented remediation:
+
+The vendor validation workflow creates
+a fresh Python virtual environment and
+uses its explicit Python interpreter.
+
+Locked dependencies are installed with
+mandatory hash verification and disabled
+installation caching.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Resolution basis:
+
+Workflow source review and administrator-
+reported successful installation.
+
+Resolution scope:
+
+Fresh installation of the required
+validation dependencies.
+
+Complete installed environment inventory
+verification remains separately tracked
+under Finding 014.
+
+Status: RESOLVED.
+
+### 13.4 Outstanding Development Findings
+
+#### Finding 007 — Automated Vulnerability Monitoring
+
+Priority: MEDIUM.
+
+Affected control:
+
+Continuing dependency security monitoring.
+
+Impact:
+
+New security advisories may remain
+undetected between manual assessments.
+
+Required action:
+
+Establish recurring vulnerability monitoring
+and documented notification procedures.
+
+Interim control:
+
+Manual monthly and event-driven reviews.
+
+Status: OPEN.
+
+#### Finding 008 — Runtime Reproducibility
+
+Priority: MEDIUM.
+
+Affected control:
+
+Python patch version, pip version, and
+GitHub Actions runner reproducibility.
+
+Impact:
+
+Execution environment changes may affect
+compatibility, diagnostic behavior, or
+regression results.
+
+Required action:
+
+Record actual execution environment
+versions and evaluate appropriate
+version stabilization controls.
+
+Interim control:
+
+CPython 3.11 configuration, exact package
+versions, and required regression testing.
+
+Status: OPEN.
+
+#### Finding 009 — Distribution Source Enforcement
+
+Priority: MEDIUM.
+
+Affected control:
+
+Authorized package index and distribution
+hosting restrictions.
+
+Impact:
+
+The current installation configuration
+does not independently establish complete
+technical enforcement of every authorized
+distribution source requirement.
+
+Required action:
+
+Evaluate effective package index settings,
+environment configuration, distribution
+URLs, and redirect enforcement.
+
+Interim control:
+
+Explicit PyPI index, isolated pip
+installation, binary-only installation,
+and mandatory SHA-256 verification.
+
+Status: OPEN.
+
+#### Finding 010 — External Schema References
+
+Priority: MEDIUM.
+
+Affected control:
+
+External JSON Schema reference resolution.
+
+Impact:
+
+Uncontrolled external reference resolution
+could introduce unauthorized network access
+or external validation dependencies.
+
+Required action:
+
+Review schema reference resolution behavior
+and implement appropriate restrictions and
+negative validation tests.
+
+Interim control:
+
+Controlled development schema inventory.
+
+Status: OPEN.
+
+#### Finding 011 — Independent Technical Reviewer
+
+Priority: HIGH.
+
+Affected control:
+
+Independent technical oversight.
+
+Impact:
+
+Development implementation and validation
+have not received independent technical
+review.
+
+Required action:
+
+Appoint an appropriately qualified
+independent technical reviewer and
+document the applicable review scope.
+
+Interim control:
+
+Retain DEVELOPMENT status and prohibit
+unauthorized operational use.
+
+Status: OPEN.
+
+#### Finding 012 — Formal Board Authorization
+
+Priority: HIGH.
+
+Affected control:
+
+Operational governance authorization.
+
+Impact:
+
+The dependency security baseline has not
+received formal operational authorization
+from the B.E.E.P. Board of Directors.
+
+Required action:
+
+Complete applicable technical reviews,
+resolve authorization prerequisites,
+and document the formal Board decision.
+
+Interim control:
+
+Operational approval remains Not Granted.
+
+Status: OPEN.
+
+#### Finding 013 — Evidence Storage and Retention
+
+Priority: MEDIUM.
+
+Affected control:
+
+Durable supporting evidence preservation.
+
+Impact:
+
+Temporary workflow logs, expiring artifacts,
+and conversation-based evidence may not
+provide permanent organizational records.
+
+Required action:
+
+Establish controlled evidence storage,
+retention requirements, access controls,
+and durable evidence references.
+
+Interim control:
+
+Maintain historical evidence identifiers
+and preserve available original records.
+
+Status: OPEN.
+
+#### Finding 014 — Complete Installed Inventory
+
+Priority: MEDIUM.
+
+Affected control:
+
+Complete installed dependency inventory.
+
+Impact:
+
+Verification of the six required versions
+does not independently establish the absence
+of unexpected installed distributions.
+
+Required action:
+
+Inventory the complete virtual environment
+and establish explicit treatment of required
+installer and bootstrap packages.
+
+Implement rejection or documented acceptance
+of unexpected installed distributions.
+
+Interim control:
+
+Fresh virtual environment, exact dependency
+versions, and pip compatibility verification.
+
+Status: OPEN.
+
+#### Finding 015 — Incident Responsibilities
+
+Priority: MEDIUM.
+
+Affected control:
+
+Security incident response and notification.
+
+Impact:
+
+Responsible personnel, escalation contacts,
+and notification channels have not been
+formally established.
+
+Required action:
+
+Assign incident response responsibilities
+and establish controlled notification and
+escalation procedures.
+
+Interim control:
+
+Repository administrator review and
+development-only operation.
+
+Status: OPEN.
+
+#### Finding 016 — Continuing Review Scheduling
+
+Priority: MEDIUM.
+
+Affected control:
+
+Recurring review administration.
+
+Impact:
+
+Documented review dates do not independently
+establish recurring reminders or monitoring.
+
+Required action:
+
+Establish recurring review reminders,
+responsibility assignments, and overdue
+review escalation.
+
+Interim control:
+
+Documented monthly, quarterly, annual,
+and event-driven review requirements.
+
+Status: OPEN.
+
+#### Finding 017 — Unique Record Identifiers
+
+Priority: LOW.
+
+Affected control:
+
+Review and finding identifier uniqueness.
+
+Impact:
+
+Procedural identifier assignment may allow
+accidental duplication.
+
+Required action:
+
+Evaluate automated identifier uniqueness
+validation and controlled identifier
+reservation requirements.
+
+Interim control:
+
+Manual identifier review and historical
+record cross-referencing.
+
+Status: OPEN.
+
+#### Finding 018 — Reusable Vulnerability Tooling
+
+Priority: MEDIUM.
+
+Affected control:
+
+Repeatable vulnerability assessment.
+
+Impact:
+
+Manual vulnerability queries may produce
+inconsistent coverage or incomplete
+evidence preservation.
+
+Required action:
+
+Establish reusable vulnerability assessment
+tooling with exact-version queries, source
+status classification, error handling,
+and durable evidence output.
+
+Interim control:
+
+Documented manual assessment procedure.
+
+Status: OPEN.
+
+#### Finding 019 — Historical Record Preservation
+
+Priority: MEDIUM.
+
+Affected control:
+
+Historical review log integrity.
+
+Impact:
+
+Procedural append-oriented record requirements
+are not automatically enforced.
+
+Required action:
+
+Evaluate historical record validation,
+traceable corrections, and rejection of
+unauthorized historical record modification.
+
+Interim control:
+
+Git commit history and documented
+record correction requirements.
+
+Status: OPEN.
+
+#### Finding 020 — Incomplete Security Assessments
+
+Priority: MEDIUM.
+
+Affected control:
+
+Vulnerability and package maintenance
+assessment completeness.
+
+Impact:
+
+Available evidence does not establish
+complete review of every applicable
+vulnerability and maintenance source.
+
+Required action:
+
+Complete or formally document limitations
+for the GitHub Advisory Database, NVD,
+official package advisories, maintainer
+announcements, and package maintenance
+assessment requirements.
+
+Interim control:
+
+Recorded exact-version OSV assessment,
+distribution integrity verification,
+and continuing manual review.
+
+Status: OPEN.
+
+#### Finding 021 — Execution Evidence Reconciliation
+
+Priority: MEDIUM.
+
+Affected control:
+
+Post-locking regression traceability.
+
+Impact:
+
+Exact workflow execution identifiers,
+commit identifiers, runtime versions,
+and complete supporting execution logs
+remain incompletely reconciled.
+
+Required action:
+
+Record applicable workflow execution
+identifiers, commit identifiers, runtime
+information, regression counts, and
+durable evidence references.
+
+Complete applicable post-locking HPXML
+and reference hash workflow regression.
+
+Interim control:
+
+Administrator-reported regression results
+and previously reviewed status check evidence.
+
+Status: OPEN.
+
+#### Finding 022 — Markdown Rendering
+
+Priority: LOW.
+
+Affected control:
+
+Governance documentation readability.
+
+Impact:
+
+Outer Markdown code fences observed in
+supplied document copies may prevent
+normal rendering if present in GitHub.
+
+Required action:
+
+Verify the rendered policy, procedure,
+and review log documents in GitHub.
+
+Remove unintended enclosing code fences
+where confirmed necessary.
+
+Interim control:
+
+Review of supplied document source.
+
+Status: UNDER_REVIEW.
+
+### 13.5 Finding Administration
+
+All findings in this initial register are
+associated with the December 16, 2026,
+development dependency security assessment.
+
+Individual original discovery timestamps
+have not been independently reconciled.
+
+The recorded priorities represent proposed
+repository-specific development assessments.
+
+No confirmed package vulnerability identifier
+is assigned to these implementation findings.
+
+Vulnerability applicability classifications
+shall be applied where an actual vulnerability
+or advisory is identified.
+
+Responsible roles, assessment targets,
+remediation requirements, and completion
+evidence are maintained in Section 14.
+
+### 13.6 Finding Status Summary
+
+| Status | Count |
+|---|---:|
+| RESOLVED | 6 |
+| OPEN | 15 |
+| UNDER_REVIEW | 1 |
+| Total | 22 |
+
+No finding shall be considered independently
+approved solely because it is recorded as
+RESOLVED in this development register.
+
+Historical finding status changes shall
+remain traceable.
 
 ---
 
 ## 14. Corrective Action Register
 
-| Action Identifier | Related Finding | Corrective Action | Responsible Party | Target Date | Status |
-|---|---|---|---|---|---|
-| Pending | Pending | Pending | Pending | Pending | Pending |
+### 14.1 Register Identification
 
-Corrective action records shall identify
-the evidence necessary to demonstrate completion.
+| Field | Value |
+|---|---|
+| Associated Review | BEEP-PYDEP-REV-2026-001 |
+| Established Date | 2026-12-16 |
+| Dependency Baseline | BEEP-PYDEP-001 v1.0.0 |
+| Status | DEVELOPMENT |
 
-A corrective action shall not be marked complete
-solely because a proposed solution has been
-documented.
+Corrective action identifiers use the format:
+
+BEEP-PYDEP-ACT-YYYY-NNN
+
+All abbreviated action identifiers in this
+register use the prefix BEEP-PYDEP-ACT-2026-.
+
+All abbreviated finding identifiers use the
+prefix BEEP-PYDEP-FIND-2026-.
+
+Action and finding identifiers are distinct
+historical record identifiers.
+
+### 14.2 Responsible Role Classification
+
+| Role | Responsibility |
+|---|---|
+| Repository Administrator | Development implementation and evidence maintenance |
+| Independent Technical Reviewer | Independent technical assessment |
+| Board of Directors | Formal governance authorization |
+| Designated Security Coordinator | Continuing monitoring and incident coordination |
+
+The roles listed in this register represent
+proposed responsibility assignments.
+
+Individual personnel assignments have not
+been established by this register.
+
+### 14.3 Resolved Control Evidence Records
+
+| Action ID | Finding ID | Implemented Action | Status |
+|---|---|---|---|
+| 001 | 001 | Establish exact direct dependency version | RESOLVED |
+| 002 | 002 | Establish exact transitive dependency versions | RESOLVED |
+| 003 | 003 | Establish mandatory SHA-256 verification | RESOLVED |
+| 004 | 004 | Require binary-only package installation | RESOLVED |
+| 005 | 005 | Establish authorized compiled wheel platform | RESOLVED |
+| 006 | 006 | Establish fresh isolated dependency environment | RESOLVED |
+
+Supporting evidence and resolution limitations
+are recorded in Section 13.
+
+The resolved action records are retained
+to preserve the historical development
+implementation record.
+
+Independent technical approval remains pending.
+
+### 14.4 Outstanding Corrective Action Register
+
+| Action ID | Finding ID | Corrective Action | Proposed Responsible Role | Status |
+|---|---|---|---|---|
+| 007 | 007 | Establish automated vulnerability monitoring | Repository Administrator / Security Coordinator | OPEN |
+| 008 | 008 | Document and evaluate runtime reproducibility | Repository Administrator | OPEN |
+| 009 | 009 | Strengthen authorized distribution source enforcement | Repository Administrator | OPEN |
+| 010 | 010 | Review and restrict external schema references | Repository Administrator | OPEN |
+| 011 | 011 | Appoint independent technical reviewer | Board of Directors | OPEN |
+| 012 | 012 | Complete formal operational authorization review | Board of Directors | OPEN |
+| 013 | 013 | Establish durable evidence storage and retention | Repository Administrator / Board of Directors | OPEN |
+| 014 | 014 | Enforce complete installed dependency inventory | Repository Administrator | OPEN |
+| 015 | 015 | Establish incident responsibilities and notification | Board of Directors / Security Coordinator | OPEN |
+| 016 | 016 | Establish recurring review scheduling | Repository Administrator / Security Coordinator | OPEN |
+| 017 | 017 | Evaluate automated identifier uniqueness enforcement | Repository Administrator | OPEN |
+| 018 | 018 | Establish reusable vulnerability assessment tooling | Repository Administrator | OPEN |
+| 019 | 019 | Establish historical record preservation controls | Repository Administrator | OPEN |
+| 020 | 020 | Complete outstanding vulnerability and maintenance assessments | Repository Administrator | OPEN |
+| 021 | 021 | Reconcile post-locking execution evidence | Repository Administrator | OPEN |
+| 022 | 022 | Verify governance document rendering | Repository Administrator | UNDER_REVIEW |
+
+### 14.5 Proposed Assessment and Implementation Targets
+
+| Action ID | Proposed Assessment or Implementation Target |
+|---|---|
+| 007 | Evaluate before the next monthly security review |
+| 008 | Record current runtime evidence during post-locking regression; evaluate stabilization by the next quarterly review |
+| 009 | Evaluate during remaining dependency security hardening |
+| 010 | Evaluate during defensive validator source review |
+| 011 | Assess governance assignment promptly; appointment required before applicable operational authorization |
+| 012 | Assess authorization prerequisites promptly; complete before operational release |
+| 013 | Establish evidence preservation requirements before final governance authorization |
+| 014 | Evaluate during remaining dependency security hardening |
+| 015 | Establish incident responsibilities before operational authorization |
+| 016 | Establish review reminders before the next monthly review target |
+| 017 | Evaluate during governance record integrity review |
+| 018 | Evaluate before the next monthly security review |
+| 019 | Evaluate during historical integrity and governance review |
+| 020 | Complete or document source limitations during initial review reconciliation |
+| 021 | Complete during post-locking regression and evidence reconciliation |
+| 022 | Verify during final dependency documentation review |
+
+The proposed targets are development planning
+targets rather than formally approved
+remediation deadlines.
+
+Applicable initial assessment response
+requirements remain governed by
+BEEP-PYDEP-POL-001.
+
+The initial assessment targets shall not
+be deferred solely because a corrective
+action is assigned to a later milestone.
+
+### 14.6 Required Corrective Action Completion Evidence
+
+| Action ID | Required Completion Evidence |
+|---|---|
+| 007 | Monitoring configuration, successful assessment output, and notification verification |
+| 008 | Recorded runtime versions, reproducibility assessment, and applicable regression results |
+| 009 | Source enforcement review, implemented controls, and applicable rejection tests |
+| 010 | Schema reference resolution review, implemented restrictions, and negative tests |
+| 011 | Documented reviewer appointment and applicable independence assessment |
+| 012 | Formal Board decision and supporting authorization records |
+| 013 | Approved retention requirements, controlled storage references, and evidence preservation verification |
+| 014 | Complete installed inventory, approved bootstrap package treatment, and unexpected-package rejection tests |
+| 015 | Documented incident roles, escalation channels, and notification procedures |
+| 016 | Recurring review schedule, responsible role assignment, and reminder verification |
+| 017 | Identifier validation implementation and duplicate identifier rejection tests, or documented authorized alternative |
+| 018 | Reusable assessment tooling, source coverage verification, failure handling, and evidence output |
+| 019 | Historical record integrity controls and unauthorized modification rejection tests |
+| 020 | Completed source assessments or documented limitations with applicable review disposition |
+| 021 | Commit identifiers, workflow execution identifiers, regression results, runtime information, and evidence references |
+| 022 | Verified rendered governance documents and applicable correction commits |
+
+### 14.7 Corrective Action Closure Requirements
+
+A corrective action shall not be marked
+RESOLVED solely because:
+
+- A proposed solution has been documented.
+- A target date has been established.
+- A responsible role has been identified.
+- An implementation change has been committed.
+- An unrelated automated validation has passed.
+
+Closure shall require evidence appropriate
+to the affected security control.
+
+The closure record shall identify:
+
+- Corrective action identifier.
+- Associated finding identifier.
+- Implemented remediation.
+- Completion date.
+- Supporting evidence.
+- Applicable regression results.
+- Reviewer or responsible person.
+- Remaining limitations.
+- Applicable authorization.
+
+Historical corrective action status changes
+shall remain traceable.
+
+### 14.8 Corrective Action Summary
+
+| Status | Count |
+|---|---:|
+| RESOLVED | 6 |
+| OPEN | 15 |
+| UNDER_REVIEW | 1 |
+| Total | 22 |
+
+Outstanding corrective actions shall remain
+subject to continuing assessment and
+applicable governance oversight.
 
 ---
 
