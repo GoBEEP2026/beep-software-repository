@@ -182,15 +182,38 @@ one of the following classifications.
 | Classification | Meaning |
 |---|---|
 | COMPLETED | Applicable assessment completed |
-| PARTIALLY_COMPLETED | Assessment completed with material limitations |
+| PARTIALLY_COMPLETED | Assessment activity established but coverage remains incomplete or materially limited |
 | UNAVAILABLE | Source could not be accessed or evaluated |
+| NOT_PERFORMED | Assessment is known not to have been conducted |
+| EXECUTION_UNVERIFIED | Available evidence does not establish whether the assessment was conducted |
 | NOT_APPLICABLE | Source not applicable to the documented review scope |
 
-Unavailable or incomplete assessment sources
-shall not be represented as returning zero
-known vulnerabilities.
+Assessment source classifications describe the
+completion status of the applicable assessment.
+
+Evidence verification classifications established
+in Section 9 describe the supporting evidence basis.
+
+These classifications shall remain distinguishable.
+
+PARTIALLY_COMPLETED shall not be assigned solely
+because an assessment source has been identified
+as requiring future review.
+
+Where available evidence does not establish
+whether an assessment was conducted, the source
+shall be classified as EXECUTION_UNVERIFIED.
+
+Unavailable, incomplete, unperformed, or
+unverified source assessments shall not be
+represented as returning zero known vulnerabilities.
 
 Assessment limitations shall be documented.
+
+Additional assessment and supporting evidence
+shall be required before an incomplete or
+unverified source assessment may be classified
+as COMPLETED.
 
 ---
 
