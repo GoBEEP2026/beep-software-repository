@@ -1722,6 +1722,172 @@ and documentation of outstanding findings.
 No operational authorization is established
 by this historical review entry.
 
+### 12A.14 Dependency Maintenance Documentation Milestone
+
+#### 12A.14.1 Milestone Identification
+
+Milestone identifier:
+
+18.9E-5I
+
+Milestone title:
+
+Dependency Maintenance Procedures
+
+Development assessment date:
+
+2026-12-16
+
+Applicable dependency baseline:
+
+BEEP-PYDEP-001
+
+Baseline version:
+
+1.0.0
+
+#### 12A.14.2 Governing Documentation
+
+| Document Identifier | Version | Development Status |
+|---|---|---|
+| BEEP-PYDEP-POL-001 | 1.0.0 | Established |
+| BEEP-PYDEP-PROC-001 | 1.0.0 | Established |
+| BEEP-PYDEP-LOG-001 | 1.0.0 | Established |
+
+All three documents remain in DEVELOPMENT
+status.
+
+#### 12A.14.3 Documentation Milestone Completion
+
+| Development Activity | Status |
+|---|---|
+| Establish dependency security policy | COMPLETE |
+| Verify dependency security policy | COMPLETE |
+| Establish dependency review procedure | COMPLETE |
+| Verify dependency review procedure | COMPLETE |
+| Establish dependency review log | COMPLETE |
+| Record initial dependency assessment | COMPLETE |
+| Reconcile governance documentation | COMPLETE |
+
+Documentation development activities
+completed: 7/7.
+
+Documentation development milestone
+status: COMPLETE.
+
+#### 12A.14.4 Cross-Document Consistency Assessment
+
+The development documentation assessment
+evaluated consistency across the governing
+policy, review procedure, and review log.
+
+| Verification Category | Result |
+|---|---|
+| Document identification and version control | PASS |
+| Dependency baseline consistency | PASS |
+| Security assessment classifications | PASS |
+| Review schedules and response targets | PASS |
+| Evidence and record management requirements | PASS |
+| Corrective action requirements | PASS |
+| Regression testing requirements | PASS |
+| Governance and operational authorization | PASS |
+
+These results apply to development
+documentation consistency.
+
+They do not establish implementation
+of every documented requirement.
+
+The assessment does not constitute
+independent technical review.
+
+#### 12A.14.5 Outstanding Security Findings
+
+| Finding Status | Count |
+|---|---:|
+| RESOLVED | 7 |
+| OPEN | 15 |
+| UNDER_REVIEW | 0 |
+| Total | 22 |
+
+All outstanding findings shall remain
+subject to the applicable corrective
+action and governance requirements.
+
+Completion of the documentation milestone
+shall not automatically resolve any
+outstanding security finding.
+
+#### 12A.14.6 Remaining Evidence Requirements
+
+Outstanding evidence reconciliation
+requirements include:
+
+- Exact post-locking repository commit.
+- Applicable workflow execution identifiers.
+- Complete workflow execution results.
+- Actual Python runtime version.
+- Actual package installer version.
+- Applicable runner environment information.
+- Durable evidence storage references.
+- Historical correction records.
+- Individual reviewer identity confirmation.
+
+The next development milestone shall
+address post-locking regression testing
+and applicable evidence reconciliation.
+
+Next milestone:
+
+18.9E-5J
+
+#### 12A.14.7 Continuing Review Requirements
+
+| Review Activity | Next Target |
+|---|---|
+| Monthly dependency security review | 2027-01-16 |
+| Quarterly runtime compatibility review | 2027-03-16 |
+| Annual policy and procedure review | 2027-12-16 |
+| Event-driven security review | As required |
+
+These dates represent documented review
+targets.
+
+Automated monitoring and recurring
+review notifications have not been
+established by this milestone.
+
+#### 12A.14.8 Milestone Closure Limitations
+
+Documentation development milestone:
+
+COMPLETE.
+
+Initial dependency security review:
+
+IN_PROGRESS.
+
+Independent technical reviewer:
+
+Not Assigned.
+
+Independent technical review:
+
+Pending.
+
+Board authorization:
+
+Not Granted.
+
+Operational authorization:
+
+Not Granted.
+
+The documentation development milestone
+is closed without granting operational
+authorization or establishing production
+eligibility.
+
 ---
 
 ## 13. Security Finding Register
