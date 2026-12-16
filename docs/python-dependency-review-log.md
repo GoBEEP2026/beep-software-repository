@@ -619,12 +619,24 @@ independent repetition of the vulnerability queries.
 | GitHub Advisory Database | PARTIALLY_COMPLETED | No applicable findings previously reported; supporting evidence incomplete |
 | National Vulnerability Database | PARTIALLY_COMPLETED | Inconclusive applicability assessment |
 | Python Package Index | PARTIALLY_COMPLETED | Distribution metadata verified; comprehensive security assessment incomplete |
-| Official package security advisories | UNVERIFIED | Completion not established |
-| Official maintainer announcements | UNVERIFIED | Completion not established |
+| Official package security advisories | PARTIALLY_COMPLETED | Assessment coverage incomplete; completion not established; evidence UNVERIFIED |
+| Official maintainer announcements | PARTIALLY_COMPLETED | Assessment coverage incomplete; completion not established; evidence UNVERIFIED |
 
-UNVERIFIED identifies the evidence status
-of an assessment whose completion has not
-been established.
+Assessment source classifications shall conform
+to Section 5 of this review log.
+
+Evidence verification classifications shall conform
+to Section 9 of this review log.
+
+PARTIALLY_COMPLETED indicates incomplete assessment
+coverage within the applicable review.
+
+UNVERIFIED identifies an evidence status for which
+sufficient supporting evidence has not been established.
+
+An incomplete source assessment shall not be
+represented as confirmation that the individual
+source was successfully searched or evaluated.
 
 Additional assessment is required before
 these sources may be classified as COMPLETED.
