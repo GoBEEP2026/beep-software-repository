@@ -311,14 +311,19 @@ Overdue reviews shall be documented and addressed.
 
 | Review Identifier | Review Date | Review Type | Baseline Version | Disposition |
 |---|---|---|---|---|
-| Pending | Pending | Pending | Pending | Pending |
+| BEEP-PYDEP-REV-2026-001 | 2026-12-16 | INITIAL_BASELINE | 1.0.0 | Review in progress |
 
-No completed historical review entry has been
-recorded at the time this log is established.
+The initial historical dependency review has
+been established for the development baseline.
 
-The initial development dependency assessment
-shall be entered following review of the
-available supporting evidence.
+Supporting assessment evidence, security findings,
+corrective actions, and the final development
+review disposition shall be recorded in the
+applicable historical review entry.
+
+Establishment of this review entry does not
+constitute completion of the review or
+operational authorization.
 
 ---
 
@@ -456,6 +461,294 @@ and other material assessment limitations.
 | Next Scheduled Review | Pending |
 
 ---
+## 12A. Historical Review — BEEP-PYDEP-REV-2026-001
+
+### 12A.1 Review Identification
+
+| Field | Value |
+|---|---|
+| Review Identifier | BEEP-PYDEP-REV-2026-001 |
+| Review Type | INITIAL_BASELINE |
+| Review Date | 2026-12-16 |
+| Review Status | IN_PROGRESS |
+| Reviewing Authority | Repository Administrator |
+| Reviewer Identity | Pending confirmation |
+| Reviewer Role | Development repository administration |
+| Repository Branch | reference-home-versioning |
+| Pull Request | 16 |
+| Repository Commit | Pending evidence reconciliation |
+| Pre-Locking Regression Commit | 3ae0fdb |
+| Dependency Baseline | BEEP-PYDEP-001 |
+| Baseline Version | 1.0.0 |
+| Policy Identifier | BEEP-PYDEP-POL-001 |
+| Policy Version | 1.0.0 |
+| Procedure Identifier | BEEP-PYDEP-PROC-001 |
+| Procedure Version | 1.0.0 |
+| Review Log Identifier | BEEP-PYDEP-LOG-001 |
+| Review Log Version | 1.0.0 |
+| Baseline Status | DEVELOPMENT |
+| Operational Approval | Not Granted |
+
+The review encompasses the initial Python dependency
+security implementation conducted on December 16,
+2026.
+
+The governing policy, procedure, and review log
+were established during the same development
+milestone.
+
+This historical entry consolidates the available
+development evidence. It does not represent an
+independent technical review.
+
+The pre-locking regression commit shall not be
+represented as the post-locking validation commit.
+
+### 12A.2 Review Objectives
+
+The objectives of this initial review are to:
+
+1. Establish the authoritative dependency inventory.
+2. Identify direct and transitive dependencies.
+3. Assess known dependency vulnerabilities.
+4. Verify authorized package distribution availability.
+5. Verify package distribution yanking status.
+6. Verify published package SHA-256 digests.
+7. Independently calculate package SHA-256 digests.
+8. Establish an exact dependency version baseline.
+9. Establish the authoritative dependency lock file.
+10. Verify locked dependency installation controls.
+11. Verify installed dependency compatibility.
+12. Verify installed dependency versions.
+13. Demonstrate rejection of invalid package hashes.
+14. Demonstrate rejection of missing package hashes.
+15. Demonstrate rejection of unpinned dependencies.
+16. Demonstrate rejection of modified distributions.
+17. Verify authoritative lock file preservation.
+18. Document applicable regression results.
+19. Identify remaining security implementation gaps.
+20. Establish continuing dependency review requirements.
+
+### 12A.3 Dependency Inventory Results
+
+| Package | Version | Classification | Verification Result | Evidence Basis |
+|---|---|---|---|---|
+| jsonschema | 4.26.0 | Direct | Matches established lock file | DIRECTLY_VERIFIED |
+| attrs | 26.1.0 | Transitive | Matches established lock file | DIRECTLY_VERIFIED |
+| jsonschema-specifications | 2025.9.1 | Transitive | Matches established lock file | DIRECTLY_VERIFIED |
+| referencing | 0.37.0 | Transitive | Matches established lock file | DIRECTLY_VERIFIED |
+| rpds-py | 2026.9.1 | Transitive | Matches established lock file | DIRECTLY_VERIFIED |
+| typing-extensions | 4.16.0 | Transitive | Matches established lock file | DIRECTLY_VERIFIED |
+
+Inventory totals:
+
+| Inventory Category | Count |
+|---|---:|
+| Direct dependencies | 1 |
+| Transitive dependencies | 5 |
+| Total locked dependencies | 6 |
+
+Authoritative dependency lock file:
+
+vendor-submissions/requirements.lock.txt
+
+The supplied dependency lock file contents were
+reviewed against the established development
+dependency baseline.
+
+This verification does not establish that every
+package installed in the execution environment
+has been independently inventoried.
+
+### 12A.4 Applicable Execution Environment
+
+| Environment Component | Established Requirement | Verification Status |
+|---|---|---|
+| Python implementation | CPython | Configured baseline |
+| Python major and minor version | 3.11 | Configured baseline |
+| Python patch version | Not fixed | Exact executed version pending |
+| Operating system | Linux | Configured baseline |
+| Processor architecture | x86-64 | Supported distribution target |
+| Execution environment | GitHub Actions | Configured baseline |
+| Runner image | ubuntu-latest | Mutable runner selection |
+| Package installer | pip | Exact executed version pending |
+| Package distribution | Binary wheels | Required |
+| Package index | https://pypi.org/simple | Explicitly configured |
+| Distribution hosting domain | files.pythonhosted.org | Authorized source |
+| Dependency environment | Fresh Python virtual environment | Administrator reported |
+| Dependency compatibility | pip check | Administrator reported successful |
+
+The configured execution environment shall not
+be represented as a completely reproducible
+runtime environment.
+
+Exact Python patch versions, pip versions, and
+GitHub Actions runner image information remain
+subject to additional verification.
+
+### 12A.5 Vulnerability Assessment
+
+Detailed vulnerability assessment evidence
+shall be entered following reconciliation of
+the available assessment records.
+
+Incomplete or unavailable assessment sources
+shall not be represented as returning zero
+known vulnerabilities.
+
+Status: Pending evidence population.
+
+### 12A.6 Package Withdrawal and Maintenance Assessment
+
+Detailed package availability, yanking status,
+and maintenance assessment results shall be
+entered following evidence reconciliation.
+
+Status: Pending evidence population.
+
+### 12A.7 Package Distribution Integrity Verification
+
+Detailed package distribution filenames,
+published SHA-256 digests, independently
+calculated SHA-256 digests, distribution sizes,
+and verification results shall be entered
+following evidence reconciliation.
+
+Status: Pending evidence population.
+
+### 12A.8 Dependency Installation and Regression Results
+
+The applicable development regression baseline
+consists of:
+
+| Validation Category | Required Count |
+|---|---:|
+| Reference unit test suites | 29 |
+| Vendor unit test suites | 4 |
+| Reference unit tests | 961 |
+| Vendor unit tests | 126 |
+| Technical review demonstrations | 6 |
+| Audit history demonstrations | 9 |
+| Production governance demonstrations | 9 |
+| Dependency security demonstrations | 6 |
+| Required pull request checks | 2 |
+
+Aggregate required counts:
+
+- Unit test suites: 33.
+- Unit tests: 1,087.
+- Controlled demonstrations: 30.
+- Combined tests and demonstrations: 1,117.
+
+These values represent the established required
+development regression baseline.
+
+Actual execution results, applicable workflow
+identifiers, commit identifiers, and evidence
+classifications shall be recorded separately.
+
+Status: Pending evidence population.
+
+### 12A.9 Identified Security Findings
+
+Previously identified dependency security,
+policy, procedure, and review log findings
+shall be consolidated into the Security
+Finding Register.
+
+Overlapping findings shall be cross-referenced
+to avoid duplicate corrective actions.
+
+Implementation gaps shall remain distinguishable
+from confirmed package vulnerabilities.
+
+Status: Pending finding reconciliation.
+
+### 12A.10 Corrective Actions
+
+Corrective actions shall be recorded in the
+Corrective Action Register.
+
+Each action shall identify the applicable
+finding, proposed remediation, responsible
+party, target date, and required completion
+evidence.
+
+Status: Pending corrective action reconciliation.
+
+### 12A.11 Supporting Evidence Register
+
+| Evidence Identifier | Description | Verification Status |
+|---|---|---|
+| BEEP-PYDEP-EVD-2026-001 | Initial dependency inventory and dependency relationship assessment | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-002 | OSV vulnerability assessment PowerShell transcript | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-003 | Package distribution integrity verification PowerShell transcript | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-004 | Authoritative dependency lock file | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-005 | Locked dependency installation workflow | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-006 | Controlled dependency hash enforcement demonstration source | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-007 | Post-locking vendor validation results | Administrator reported |
+| BEEP-PYDEP-EVD-2026-008 | Post-locking reference integrity results | Administrator reported |
+| BEEP-PYDEP-EVD-2026-009 | Required pull request status check screenshot | Previously reviewed |
+| BEEP-PYDEP-EVD-2026-010 | Dependency security governance documentation | Previously reviewed |
+
+Evidence identifiers establish traceable
+references for this historical review.
+
+Assignment of an evidence identifier does not
+establish that the original supporting record
+has been preserved in durable organizational
+storage.
+
+Evidence storage locations, exact execution
+identifiers, and verification classifications
+shall be reconciled before review closure.
+
+### 12A.12 Assessment Limitations
+
+The initial historical review remains in progress.
+
+Current assessment limitations include:
+
+- Incomplete vulnerability source reconciliation.
+- Pending confirmation of exact post-locking
+  workflow execution identifiers.
+- Pending confirmation of exact post-locking
+  repository commit identifiers.
+- Incomplete runtime version documentation.
+- Pending durable evidence storage references.
+- Outstanding security implementation findings.
+- Automated vulnerability monitoring not implemented.
+- Independent technical reviewer not assigned.
+- Formal Board authorization not granted.
+
+The existence of these limitations shall not
+be concealed by successful development testing.
+
+### 12A.13 Review Disposition
+
+| Field | Value |
+|---|---|
+| Review Status | IN_PROGRESS |
+| Proposed Review Disposition | DEVELOPMENT_ACCEPTABLE |
+| Final Review Disposition | Pending |
+| Independent Technical Review | Pending |
+| Technical Reviewer | Not Assigned |
+| Technical Review Recommendation | Pending |
+| Board Authorization | Not Granted |
+| Board Authorization Record | Pending |
+| Operational Approval | Not Granted |
+| Next Monthly Review Target | 2027-01-16 |
+| Next Quarterly Review Target | 2027-03-16 |
+| Next Annual Review Target | 2027-12-16 |
+
+The proposed development disposition remains
+subject to completion of evidence reconciliation
+and documentation of outstanding findings.
+
+No operational authorization is established
+by this historical review entry.
+
+---
 
 ## 13. Security Finding Register
 
@@ -566,7 +859,7 @@ without renewed authorization.
 
 | Review Identifier | Technical Reviewer | Recommendation | Board Authorization | Authorization Record |
 |---|---|---|---|---|
-| Pending | Not Assigned | Pending | Not Granted | Pending |
+| BEEP-PYDEP-REV-2026-001 | Not Assigned | Pending | Not Granted | Pending |
 
 Independent technical review and formal
 Board authorization shall remain distinguishable
