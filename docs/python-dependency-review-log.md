@@ -1229,17 +1229,17 @@ shall remain traceable through cross-references.
 
 | Finding Status | Count |
 |---|---:|
-| RESOLVED | 6 |
+| RESOLVED | 7 |
 | OPEN | 15 |
-| UNDER_REVIEW | 1 |
+| UNDER_REVIEW | 0 |
 | Total | 22 |
 
 | Priority | Total | Resolved | Outstanding |
 |---|---:|---:|---:|
 | HIGH | 5 | 3 | 2 |
 | MEDIUM | 15 | 3 | 12 |
-| LOW | 2 | 0 | 2 |
-| Total | 22 | 6 | 16 |
+| LOW | 2 | 1 | 1 |
+| Total | 22 | 7 | 15 |
 
 The resolved findings represent implemented
 development controls supported by available
@@ -1332,8 +1332,8 @@ subject to applicable governance requirements.
 
 | Action Category | Count |
 |---|---:|
-| Resolved control evidence records | 6 |
-| Outstanding corrective actions | 16 |
+| Resolved control evidence records | 7 |
+| Outstanding corrective actions | 15 |
 | Total | 22 |
 
 Corrective action closure shall require
@@ -1460,10 +1460,17 @@ Associated corrective action:
 
 BEEP-PYDEP-ACT-2026-022
 
-The reported results support closure of
-the Markdown rendering finding, subject
-to reconciliation of the applicable
-finding and corrective action records.
+The administrator-reported results support
+development closure of the Markdown
+rendering finding and its associated
+corrective action.
+
+The applicable closure records are
+maintained in Sections 13 and 14.
+
+Closure is limited to successful document
+rendering and does not establish independent
+technical approval of document contents.
 
 No independent technical review is
 established by this confirmation.
@@ -1624,7 +1631,7 @@ as cross-references.
 | 019 | Historical review record preservation enforcement | MEDIUM | OPEN | DRL-002 |
 | 020 | Incomplete vulnerability and maintenance assessments | MEDIUM | OPEN | Initial assessment limitations |
 | 021 | Post-locking execution evidence reconciliation | MEDIUM | OPEN | Initial regression limitations |
-| 022 | Markdown document rendering verification | LOW | UNDER_REVIEW | DPR-010, DRL-001 |
+| 022 | Markdown document rendering verification | LOW | RESOLVED | DPR-010, DRL-001, DRL-007 |
 
 ### 13.3 Resolved Development Findings
 
@@ -1806,6 +1813,72 @@ validation dependencies.
 Complete installed environment inventory
 verification remains separately tracked
 under Finding 014.
+
+Status: RESOLVED.
+
+#### Finding 022 — Markdown Rendering
+
+Priority: LOW.
+
+Affected control:
+
+Governance documentation readability.
+
+Original finding:
+
+Outer Markdown code fences observed in
+supplied document copies could prevent
+normal rendering if present in GitHub.
+
+Implemented verification:
+
+The repository administrator reviewed
+the rendered versions of all three
+dependency governance documents.
+
+Verified documents:
+
+- Python Dependency Security Policy.
+- Python Dependency Review Procedure.
+- Python Dependency Review Log.
+
+Administrator-reported results:
+
+Three of three documents render correctly.
+
+Supporting evidence:
+
+BEEP-PYDEP-EVD-2026-011.
+
+Evidence classification:
+
+ADMINISTRATOR_REPORTED.
+
+Resolution basis:
+
+Successful administrator verification
+of the rendered governance documents.
+
+No corrective Markdown editing was
+reported as necessary.
+
+Resolution scope:
+
+Document presentation and readability.
+
+This resolution does not establish
+independent technical approval of the
+governance document contents.
+
+Associated corrective action:
+
+BEEP-PYDEP-ACT-2026-022.
+
+Historical references:
+
+- DPR-010.
+- DRL-001.
+- DRL-007.
 
 Status: RESOLVED.
 
@@ -2224,34 +2297,6 @@ and previously reviewed status check evidence.
 
 Status: OPEN.
 
-#### Finding 022 — Markdown Rendering
-
-Priority: LOW.
-
-Affected control:
-
-Governance documentation readability.
-
-Impact:
-
-Outer Markdown code fences observed in
-supplied document copies may prevent
-normal rendering if present in GitHub.
-
-Required action:
-
-Verify the rendered policy, procedure,
-and review log documents in GitHub.
-
-Remove unintended enclosing code fences
-where confirmed necessary.
-
-Interim control:
-
-Review of supplied document source.
-
-Status: UNDER_REVIEW.
-
 ### 13.5 Finding Administration
 
 All findings in this initial register are
@@ -2279,9 +2324,9 @@ evidence are maintained in Section 14.
 
 | Status | Count |
 |---|---:|
-| RESOLVED | 6 |
+| RESOLVED | 7 |
 | OPEN | 15 |
-| UNDER_REVIEW | 1 |
+| UNDER_REVIEW | 0 |
 | Total | 22 |
 
 No finding shall be considered independently
@@ -2342,6 +2387,7 @@ been established by this register.
 | 004 | 004 | Require binary-only package installation | RESOLVED |
 | 005 | 005 | Establish authorized compiled wheel platform | RESOLVED |
 | 006 | 006 | Establish fresh isolated dependency environment | RESOLVED |
+| 022 | 022 | Verify successful governance document rendering | RESOLVED |
 
 Supporting evidence and resolution limitations
 are recorded in Section 13.
@@ -2371,7 +2417,6 @@ Independent technical approval remains pending.
 | 019 | 019 | Establish historical record preservation controls | Repository Administrator | OPEN |
 | 020 | 020 | Complete outstanding vulnerability and maintenance assessments | Repository Administrator | OPEN |
 | 021 | 021 | Reconcile post-locking execution evidence | Repository Administrator | OPEN |
-| 022 | 022 | Verify governance document rendering | Repository Administrator | UNDER_REVIEW |
 
 ### 14.5 Proposed Assessment and Implementation Targets
 
@@ -2456,13 +2501,331 @@ The closure record shall identify:
 Historical corrective action status changes
 shall remain traceable.
 
+### 14.7A Historical Corrective Action Closure Records
+
+#### 14.7A.1 Closure Record Administration
+
+The following closure records document
+the resolution of implemented development
+controls and completed document rendering
+verification.
+
+The recorded closure assessment date
+is December 16, 2026.
+
+This date identifies the historical
+assessment record and shall not be
+interpreted as an independently verified
+implementation or commit timestamp.
+
+Exact implementation timestamps and
+commit identifiers remain subject to
+supporting evidence reconciliation.
+
+The responsible role is the Repository
+Administrator.
+
+Individual reviewer identity and independent
+technical approval remain pending.
+
+All closures are limited to DEVELOPMENT
+status.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.2 Closure Evidence Register
+
+| Action ID | Finding ID | Closure Assessment Date | Responsible Role | Status |
+|---|---|---|---|---|
+| 001 | 001 | 2026-12-16 | Repository Administrator | RESOLVED |
+| 002 | 002 | 2026-12-16 | Repository Administrator | RESOLVED |
+| 003 | 003 | 2026-12-16 | Repository Administrator | RESOLVED |
+| 004 | 004 | 2026-12-16 | Repository Administrator | RESOLVED |
+| 005 | 005 | 2026-12-16 | Repository Administrator | RESOLVED |
+| 006 | 006 | 2026-12-16 | Repository Administrator | RESOLVED |
+| 022 | 022 | 2026-12-16 | Repository Administrator | RESOLVED |
+
+#### 14.7A.3 Action 001 Closure
+
+Corrective action:
+
+Establish exact direct dependency version.
+
+Implemented remediation:
+
+jsonschema is locked to version 4.26.0.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Validation results:
+
+Administrator-reported successful locked
+dependency installation and exact version
+verification.
+
+Remaining limitations:
+
+Complete execution evidence reconciliation
+and independent technical review.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.4 Action 002 Closure
+
+Corrective action:
+
+Establish exact transitive dependency versions.
+
+Implemented remediation:
+
+All five identified transitive dependencies
+are included in the authoritative lock file
+with exact versions.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Validation results:
+
+Administrator-reported successful verification
+of all six required dependency versions.
+
+Remaining limitations:
+
+Complete installed environment inventory
+remains associated with Finding 014.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.5 Action 003 Closure
+
+Corrective action:
+
+Establish mandatory SHA-256 verification.
+
+Implemented remediation:
+
+The authoritative lock file establishes
+six authorized package SHA-256 digests.
+
+The installation workflow requires
+mandatory package hash verification.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-003.
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-006.
+- BEEP-PYDEP-EVD-2026-007.
+
+Validation results:
+
+Six of six recorded package digest
+comparisons matched.
+
+Six of six controlled dependency security
+demonstrations were reported successful.
+
+Remaining limitations:
+
+Controlled negative demonstrations use
+jsonschema as a representative package.
+
+Complete workflow execution evidence
+reconciliation remains outstanding.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.6 Action 004 Closure
+
+Corrective action:
+
+Require binary-only package installation.
+
+Implemented remediation:
+
+The vendor validation workflow requires
+binary wheel distributions through the
+applicable pip installation restriction.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Validation results:
+
+Installation control present in the
+supplied workflow source.
+
+Successful locked installation reported
+by the repository administrator.
+
+Remaining limitations:
+
+A dedicated source distribution rejection
+demonstration has not been established.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.7 Action 005 Closure
+
+Corrective action:
+
+Establish authorized compiled wheel platform.
+
+Implemented remediation:
+
+The authorized rpds-py wheel is identified
+for the applicable CPython 3.11 Linux
+x86-64 development environment.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-003.
+- BEEP-PYDEP-EVD-2026-004.
+- BEEP-PYDEP-EVD-2026-007.
+
+Validation results:
+
+Recorded distribution integrity verification
+and administrator-reported successful
+installation and compatibility verification.
+
+Remaining limitations:
+
+Resolution applies only to the established
+development platform.
+
+Additional platforms require separate review.
+
+Runtime reproducibility remains associated
+with Finding 008.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.8 Action 006 Closure
+
+Corrective action:
+
+Establish fresh isolated dependency environment.
+
+Implemented remediation:
+
+The vendor validation workflow creates a
+fresh Python virtual environment and uses
+its explicit interpreter for applicable
+dependency installation and validation.
+
+Supporting evidence:
+
+- BEEP-PYDEP-EVD-2026-005.
+- BEEP-PYDEP-EVD-2026-007.
+
+Validation results:
+
+Fresh environment configuration verified
+through supplied workflow source review.
+
+Successful locked installation and pip
+compatibility verification reported by
+the repository administrator.
+
+Remaining limitations:
+
+Complete installed environment inventory
+remains associated with Finding 014.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.9 Action 022 Closure
+
+Corrective action:
+
+Verify governance document rendering.
+
+Implemented verification:
+
+The repository administrator reviewed
+the rendered versions of all three
+dependency governance documents.
+
+Supporting evidence:
+
+BEEP-PYDEP-EVD-2026-011.
+
+Evidence classification:
+
+ADMINISTRATOR_REPORTED.
+
+Validation results:
+
+Three of three governance documents
+reported to render correctly.
+
+No corrective Markdown editing was
+reported as necessary.
+
+Remaining limitations:
+
+Independent inspection of rendered GitHub
+pages has not been performed.
+
+Resolution applies to document rendering
+and readability only.
+
+Development closure: RESOLVED.
+
+Operational authorization: Not Granted.
+
+#### 14.7A.10 Closure Authorization Limitations
+
+These historical closure records document
+development implementation and verification.
+
+They do not establish independent technical
+review, formal Board approval, or production
+authorization.
+
+Exact implementation completion timestamps,
+durable evidence storage references, and
+applicable workflow execution identifiers
+remain subject to reconciliation.
+
+Subsequent evidence may require reopening
+a previously resolved finding.
+
+Any reopening or modification of a closure
+record shall remain historically traceable.
+
 ### 14.8 Corrective Action Summary
 
 | Status | Count |
 |---|---:|
-| RESOLVED | 6 |
+| RESOLVED | 7 |
 | OPEN | 15 |
-| UNDER_REVIEW | 1 |
+| UNDER_REVIEW | 0 |
 | Total | 22 |
 
 Outstanding corrective actions shall remain
