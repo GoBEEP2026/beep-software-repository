@@ -117,3 +117,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/beep-vendor-venv/bin/python" \
             vendor-submissions/demonstrate_production_governance_failure.py
+
+      - name: Demonstrate Python dependency hash enforcement
+        run: |
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" \
+            vendor-submissions/demonstrate_dependency_hash_enforcement.py
