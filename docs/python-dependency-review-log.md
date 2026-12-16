@@ -634,16 +634,17 @@ Direct verification refers to examination of
 the supplied transcript and does not represent
 independent repetition of the vulnerability queries.
 
+
 #### 12A.5.2 Assessment Source Results
 
-| Assessment Source | Assessment Status | Result |
-|---|---|---|
-| Open Source Vulnerabilities | COMPLETED | Six successful queries; zero vulnerabilities returned |
-| GitHub Advisory Database | PARTIALLY_COMPLETED | No applicable findings previously reported; supporting evidence incomplete |
-| National Vulnerability Database | PARTIALLY_COMPLETED | Inconclusive applicability assessment |
-| Python Package Index | PARTIALLY_COMPLETED | Distribution metadata verified; comprehensive security assessment incomplete |
-| Official package security advisories | PARTIALLY_COMPLETED | Assessment coverage incomplete; completion not established; evidence UNVERIFIED |
-| Official maintainer announcements | PARTIALLY_COMPLETED | Assessment coverage incomplete; completion not established; evidence UNVERIFIED |
+| Assessment Source | Assessment Status | Evidence Classification | Result |
+|---|---|---|---|
+| Open Source Vulnerabilities | COMPLETED | DIRECTLY_VERIFIED | Six successful queries; zero vulnerabilities returned |
+| GitHub Advisory Database | EXECUTION_UNVERIFIED | UNVERIFIED | No applicable findings previously reported; supporting evidence insufficient to establish assessment execution and coverage |
+| National Vulnerability Database | EXECUTION_UNVERIFIED | UNVERIFIED | Previously reported inconclusive applicability assessment; supporting execution evidence insufficient |
+| Python Package Index | PARTIALLY_COMPLETED | DIRECTLY_VERIFIED | Distribution metadata verified; comprehensive security and maintenance assessment incomplete |
+| Official package security advisories | EXECUTION_UNVERIFIED | UNVERIFIED | Assessment execution and coverage not established |
+| Official maintainer announcements | EXECUTION_UNVERIFIED | UNVERIFIED | Assessment execution and coverage not established |
 
 Assessment source classifications shall conform
 to Section 5 of this review log.
@@ -651,21 +652,68 @@ to Section 5 of this review log.
 Evidence verification classifications shall conform
 to Section 9 of this review log.
 
-PARTIALLY_COMPLETED indicates incomplete assessment
-coverage within the applicable review.
+The DIRECTLY_VERIFIED classification applies only
+to the supporting evidence actually examined.
 
-UNVERIFIED identifies an evidence status for which
-sufficient supporting evidence has not been established.
+For the Python Package Index, direct verification
+is limited to the supplied distribution metadata
+and package integrity verification transcript.
 
-An incomplete source assessment shall not be
-represented as confirmation that the individual
-source was successfully searched or evaluated.
+PARTIALLY_COMPLETED indicates that assessment
+activity has been established but applicable
+coverage remains incomplete or materially limited.
 
-Additional assessment is required before
-these sources may be classified as COMPLETED.
+EXECUTION_UNVERIFIED indicates that available
+evidence does not sufficiently establish whether
+the applicable assessment was conducted.
 
-The incomplete assessment sources shall not
-be represented as returning zero vulnerabilities.
+EXECUTION_UNVERIFIED shall not be interpreted
+as confirmation that an assessment was not
+performed.
+
+The UNVERIFIED evidence classification indicates
+that sufficient supporting evidence has not
+been established.
+
+##### Assessment Source Reconciliation Summary
+
+| Assessment Status | Source Count |
+|---|---:|
+| COMPLETED | 1 |
+| PARTIALLY_COMPLETED | 1 |
+| EXECUTION_UNVERIFIED | 4 |
+| UNAVAILABLE | 0 |
+| NOT_PERFORMED | 0 |
+| NOT_APPLICABLE | 0 |
+| Total applicable assessment sources | 6 |
+
+Only the completed OSV assessment supports
+the recorded result of zero returned
+vulnerability records for all six exact
+dependency versions.
+
+Incomplete and unverified source assessments
+shall not be represented as returning zero
+known vulnerabilities.
+
+Additional assessment and supporting evidence
+shall be required before these sources may
+be classified as COMPLETED.
+
+Outstanding assessment requirements remain
+associated with:
+
+BEEP-PYDEP-FIND-2026-020
+
+Associated corrective action:
+
+BEEP-PYDEP-ACT-2026-020
+
+Finding status: OPEN.
+
+Corrective action status: OPEN.
+
+Operational authorization: Not Granted.
 
 #### 12A.5.3 OSV Query Method
 
