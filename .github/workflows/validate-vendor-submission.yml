@@ -1,6 +1,5 @@
 name: Validate Vendor Submission
 
-
 on:
   push:
     branches:
@@ -12,34 +11,114 @@ on:
 
   workflow_dispatch:
 
-
 permissions:
   contents: read
 
 jobs:
   validate-submission:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
-      - name: Install validation dependencies
+      - name: Create isolated Python environment
         run: |
-          python -m pip install "jsonschema>=4.18,<5"
+          set -e
+
+          python -m venv "$RUNNER_TEMP/beep-vendor-venv"
+
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" --version
+
+      - name: Install SHA-256 locked validation dependencies
+        env:
+          PIP_CONFIG_FILE: /dev/null
+        run: |
+          set -e
+
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" -m pip \
+            --isolated \
+            --disable-pip-version-check \
+            install \
+            --require-hashes \
+            --only-binary=:all: \
+            --no-cache-dir \
+            --index-url https://pypi.org/simple \
+            -r vendor-submissions/requirements.lock.txt
+
+          echo "SHA-256 LOCKED DEPENDENCIES INSTALLED"
+
+      - name: Verify installed dependency compatibility
+        run: |
+          set -e
+
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" -m pip check
+
+      - name: Verify installed dependency versions
+        run: |
+          set -e
+
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" - <<'PYTHON'
+          from importlib.metadata import version
+
+          expected = {
+              "jsonschema": "4.26.0",
+              "attrs": "26.1.0",
+              "jsonschema-specifications": "2025.9.1",
+              "referencing": "0.37.0",
+              "rpds-py": "2026.9.1",
+              "typing-extensions": "4.16.0",
+          }
+
+          verified = 0
+
+          for package, expected_version in expected.items():
+              installed_version = version(package)
+
+              if installed_version != expected_version:
+                  raise SystemExit(
+                      f"ERROR: {package} version mismatch. "
+                      f"Expected {expected_version}, "
+                      f"installed {installed_version}"
+                  )
+
+              print(f"PASS: {package}=={installed_version}")
+              verified += 1
+
+          if verified != 6:
+              raise SystemExit(
+                  "ERROR: Required dependency count mismatch"
+              )
+
+          print("ALL REQUIRED DEPENDENCY VERSIONS VERIFIED")
+          print(f"Verified dependency versions: {verified}/6")
+          PYTHON
 
       - name: Validate sample vendor submission
         run: |
-          python vendor-submissions/validate_submission.py vendor-submissions
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" \
+            vendor-submissions/validate_submission.py \
+            vendor-submissions
 
-      - name: Test valid and invalid submissions
+      - name: Enforce all required vendor unit test counts
         run: |
-          python -m unittest discover \
-            -s vendor-submissions \
-            -p "test_*.py" \
-            -v
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" \
+            vendor-submissions/run_required_vendor_tests.py
+
+      - name: Demonstrate production governance acceptance and rejection
+        run: |
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" \
+            vendor-submissions/demonstrate_production_governance_failure.py
+
+      - name: Demonstrate Python dependency hash enforcement
+        run: |
+          "$RUNNER_TEMP/beep-vendor-venv/bin/python" \
+            vendor-submissions/demonstrate_dependency_hash_enforcement.py

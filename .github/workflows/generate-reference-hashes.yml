@@ -9,13 +9,16 @@ permissions:
 jobs:
   generate-reference-hashes:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
@@ -23,9 +26,13 @@ jobs:
         run: |
           python test-homes/generate_reference_hashes.py
 
-      - name: Upload proposed registry
-        uses: actions/upload-artifact@v4
+      - name: Upload proposed reference home registry
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: proposed-reference-home-registry
           path: test-homes/reference-home-registry.json
           retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: false
+          overwrite: false
+          archive: true

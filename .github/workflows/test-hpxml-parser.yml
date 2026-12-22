@@ -9,16 +9,22 @@ on:
       - "comparison-engine/**"
       - ".github/workflows/test-hpxml-parser.yml"
 
+permissions:
+  contents: read
+
 jobs:
   test-parser:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
@@ -103,7 +109,7 @@ jobs:
           assert "windows[0].u_factor" in fields
 
      
-          print("Comparison engine passed: 2 differences found.")
+          print(f"Comparison test passed: {result['differences_found']} differences found")
           PY
 
       - name: Verify geometry-based component matching
@@ -123,11 +129,15 @@ jobs:
             reports/sample-comparison.json
 
       - name: Upload comparison report artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sample-comparison-report
           path: reports/sample-comparison.json
           retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: false
+          overwrite: false
+          archive: true
 
       - name: Verify component ordering
         run: python comparison-engine/test_component_order.py
